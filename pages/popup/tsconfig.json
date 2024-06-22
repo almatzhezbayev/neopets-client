@@ -10,9 +10,14 @@
     "jsx": "react-jsx",
     "types": [
       "chrome"
+    ],
+    "lib": [
+      "es2015"
     ]
   },
   "include": [
     "src"
   ]
+
+  
 }
