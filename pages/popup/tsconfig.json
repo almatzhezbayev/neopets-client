@@ -11,5 +11,6 @@
     "module": "ESNext",
     "target": "ESNext"
   },
+  "lib": ["es2015", "dom", "es6"],
   "include": ["src"]
 }

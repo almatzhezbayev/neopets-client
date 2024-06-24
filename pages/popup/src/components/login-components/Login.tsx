@@ -4,7 +4,7 @@ import './LoginSignup.css';
 import emailIcon from './Assets/email.png';
 import passwordIcon from './Assets/password.png';
 
-interface LoginProps {
+interface Props {
   onSwitch: (action: string) => void;
   onSubmit?: (email: string, password: string) => void; // Optional prop for custom submit handling
 }
@@ -14,7 +14,7 @@ interface Errors {
   password?: string;
 }
 
-const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
+const Login = ({ onSubmit, onSwitch }: Props) => {
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
@@ -49,9 +49,9 @@ const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
           const response = await fetch('https://run.mocky.io/v3/27d737a1-c432-4825-9f37-cc3f47274eaa', {
             method: 'POST',
             headers: {
-              'Content-Type': 'application/json'
+              'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ email, password, action: 'Login' })
+            body: JSON.stringify({ email, password, action: 'Login' }),
           });
           const data = await response.json();
           setMessage(data.message || 'Form submitted successfully!');
@@ -63,8 +63,8 @@ const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
   };
 
   return (
-    <div className='container'>
-      <div className='header'>
+    <div className="container">
+      <div className="header">
         <div className="text">Login</div>
         <div className="underline"></div>
       </div>
@@ -73,7 +73,7 @@ const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
           <img src={emailIcon} alt="Email Icon" />
           <input
             type="email"
-            placeholder='Email ID'
+            placeholder="Email ID"
             value={email}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
           />
@@ -83,7 +83,7 @@ const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
           <img src={passwordIcon} alt="Password Icon" />
           <input
             type="password"
-            placeholder='Password'
+            placeholder="Password"
             value={password}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
           />
@@ -94,10 +94,10 @@ const Login: React.FC<LoginProps> = ({ onSwitch, onSubmit }) => {
         Lost Password? <span>Click Here!</span>
       </div>
       <div className="submit-container">
-        <div className='submit' onClick={() => onSwitch('Sign Up')}>
+        <div className="submit" onClick={() => onSwitch('Sign Up')}>
           Sign Up
         </div>
-        <div className='submit' onClick={handleSubmit}>
+        <div className="submit" onClick={handleSubmit}>
           Submit
         </div>
       </div>
