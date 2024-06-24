@@ -3,16 +3,12 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@src/*": [
-        "src/*"
-      ]
+      "@src/*": ["src/*"]
     },
     "jsx": "react-jsx",
-    "types": [
-      "chrome"
-    ]
+    "types": ["chrome"],
+    "module": "ESNext",
+    "target": "ESNext"
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

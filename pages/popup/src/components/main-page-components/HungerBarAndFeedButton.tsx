@@ -11,50 +11,38 @@ interface Props {
 
 const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Props) => {
   // Define a state variable for the pet's current hunger level
-  const [hungerLevel, sethungerLevel] = useState(initialPetHunger);
+  const [hungerLevel, setHungerLevel] = useState(initialPetHunger);
 
-  // Define a click handler for the feed button
+  const updateHungerBar = () => {
+    // Calculate the new hunger level considering the feeding increment
+    const newHungerLevel = hungerLevel + feedingIncr;
+    // Set the hunger level to the new level or 100, whichever is lower
+    setHungerLevel(Math.min(newHungerLevel, 100));
+  };
+
+  // Define a click handler for the feed button, want to update hunger bar and post new hunger to backend
   const handleClick = () => {
-    sethungerLevel(p => {
-      // If the pet's hunger is already at 100%, don't increase it
-      if (p == 100) {
-        return 100;
-      }
-      // If feeding the pet would increase its hunger above 100%, set it to 100%
-      const distTo100 = 100 - p;
-      if (distTo100 < feedingIncr) {
-        sethungerLevel(100);
-        return 100;
-      }
-      // Otherwise, increase the pet's hunger by the feeding increment
-      return p + feedingIncr;
-    });
+    // First update frontend hunger bar
+    updateHungerBar();
   };
 
   // Define a useEffect hook that runs when the component mounts
   useEffect(() => {
     // Set up an interval that runs every `ms` milliseconds
     const intervalId = setInterval(() => {
-      // Update the pet's hunger level
-      sethungerLevel(p => {
-        // If the pet's hunger is already at 0, stop the interval and return 0
-        if (p == 0) {
-          clearInterval(intervalId);
+      setHungerLevel(p => {
+        if (p === 0) {
           return 0;
         }
-        // If the pet's hunger is less than `decr`, set it to 0 immediately
-        if (p < decr) {
-          sethungerLevel(0);
-          return 0;
-        }
-        // Otherwise, decrease the pet's hunger by `decr`
-        return p - decr;
+        // Decrease the pet's hunger level by `decr`, but don't let it go below 0
+        const newHungerLevel = p - decr;
+        return newHungerLevel < 0 ? 0 : newHungerLevel;
       });
     }, ms);
-    // Clean up the interval when the component unmounts
+
+    // Cleanup function to clear the interval when the component unmounts
     return () => clearInterval(intervalId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [handleClick]); // Reset the hunger level decrease interval when the feed button is pressed
+  }, [ms, decr]); // Add `ms` and `decr` as dependencies to re-run the effect if they change
 
   // Render the component
   return (
