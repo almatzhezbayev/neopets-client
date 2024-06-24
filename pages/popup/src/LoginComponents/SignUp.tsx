@@ -1,9 +1,9 @@
 import React, { useState, ChangeEvent, MouseEvent } from 'react';
 import './LoginSignup.css';
 
-import userIcon from '../LoginComponents/person.png';
-import emailIcon from '../LoginComponents/email.png';
-import passwordIcon from '../LoginComponents/password.png';
+import userIcon from './Assets/person.png';
+import emailIcon from './Assets/email.png';
+import passwordIcon from './Assets/password.png';
 
 interface SignupProps {
   onSwitch: (action: string) => void;
