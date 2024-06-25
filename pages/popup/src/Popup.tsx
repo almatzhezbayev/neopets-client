@@ -14,7 +14,13 @@ const Popup = () => {
   };
 
   const handleSwitch = (action: string) => {
-    console.log('SIGNUP');
+    if (action === 'Sign Up') {
+      setCurrentPage('SignUp');
+      console.log('setting sign in');
+    } else {
+      setCurrentPage('Login');
+      console.log('setting login');
+    }
   };
 
   return (
@@ -23,8 +29,8 @@ const Popup = () => {
       <button type="button" className="btn btn-primary mr-1" onClick={() => handleNavigation('Menu')}>
         Menu
       </button>
-      <button type="button" className="btn btn-primary mr-1" onClick={() => handleNavigation('Signup')}>
-        Signup
+      <button type="button" className="btn btn-primary mr-1" onClick={() => handleNavigation('SignUp')}>
+        Sign Up
       </button>
       <button type="button" className="btn btn-primary mr-1" onClick={() => handleNavigation('Login')}>
         Login
@@ -35,7 +41,7 @@ const Popup = () => {
       {/* Added link for MainPage */}
       {/* Conditionally render the appropriate page component */}
       {currentPage === 'Menu' && <Menu />}
-      {currentPage === 'Signup' && <SignUp onSwitch={handleSwitch} />}
+      {currentPage === 'SignUp' && <SignUp onSwitch={handleSwitch} />}
       {currentPage === 'Login' && <Login onSwitch={handleSwitch} />}
       {currentPage === 'MainPage' && <MainPage />} {/* Added rendering for MainPage */}
     </div>
