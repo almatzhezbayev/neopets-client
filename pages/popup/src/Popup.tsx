@@ -5,8 +5,11 @@ import MainPage from './components/main-page-components/MainPage';
 import Menu from './components/choose-pets-components/Menu';
 import Login from './components/login-components/Login';
 import SignUp from './components/login-components/SignUp';
+// import BackendTest from './components/testing-components/BackendTest';
+// import TestTabs from './components/testing-components/TestTabs';
 
 const Popup = () => {
+  // return <BackendTest></BackendTest>;
   const [currentPage, setCurrentPage] = useState('Menu'); // Start with Menu
 
   const handleNavigation = (pageName: string) => {

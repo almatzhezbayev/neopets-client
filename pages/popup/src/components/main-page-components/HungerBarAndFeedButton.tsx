@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import FeedButton from './FeedButton';
+import axios from 'axios';
 
 // Define the props that this component takes
 interface Props {
@@ -24,6 +25,21 @@ const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Pro
   const handleClick = () => {
     // First update frontend hunger bar
     updateHungerBar();
+    // Update backend hunger
+    axios
+      .patch(import.meta.env.VITE_API_WORKING_URL, {
+        pet_hunger: hungerLevel,
+      })
+      .then(response => {
+        if (response.status === 200) {
+          console.log('Hunger Updated successfully:', response.data);
+        } else {
+          console.error('Error updating hunger:', response.data);
+        }
+      })
+      .catch(error => {
+        console.error('Error updating hunger:', error);
+      });
   };
 
   // Define a useEffect hook that runs when the component mounts
