@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
-import '@src/index.css';
-import Popup from '@src/Popup';
 import 'bootstrap/dist/css/bootstrap.css';
+import Popup from '@src/Popup';
+import '@src/index.css';
 
 function init() {
   const appContainer = document.querySelector('#app-container');

@@ -61,31 +61,58 @@ const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Pro
     return () => clearInterval(intervalId);
   }, [ms, decr]); // Add `ms` and `decr` as dependencies to re-run the effect if they change
 
+  // change color depending on hunger
+  const getHungerColor = (hungerLevel: number) => {
+    if (hungerLevel > 75) return '#4CAF50'; // Green
+    if (hungerLevel > 50) return '#FFC107'; // Yellow
+    if (hungerLevel > 25) return '#FF9800'; // Orange
+    return '#F44336'; // Red
+  };
+
+  const hungerColor = getHungerColor(hungerLevel);
+
   // Render the component
   return (
-    <>
-      <h1 className="text-center">Hunger</h1>
-      <div className="container text-center">
-        <div className="row">
-          <div className="col-8 offset-2">
-            {' '}
-            {/* Center the progress bar with Bootstrap classes */}
-            <div className="progress" role="progressbar" aria-valuenow={hungerLevel} style={{ height: '40px' }}>
-              <div className="progress-bar" style={{ width: hungerLevel + '%' }}></div>
+    <div className="container-fluid p-0">
+      <h3 className="custom-heading text-center mb-2">Hunger Bar</h3>
+      <div className="row g-0">
+        <div className="col-1"></div>
+        <div className="col-10">
+          <div
+            className="progress"
+            role="progressbar"
+            aria-valuenow={hungerLevel}
+            style={{ height: '40px', position: 'relative' }}>
+            <div
+              className="progress-bar"
+              style={{
+                width: `${hungerLevel}%`,
+                transition: 'width 0.5s ease-in-out',
+                backgroundColor: hungerColor,
+              }}></div>
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'black',
+                fontWeight: 'bold',
+              }}>
+              Hunger: {hungerLevel}%
             </div>
           </div>
         </div>
-
-        <div className="row">
-          <div className="col">
-            <h2>Fullness : {hungerLevel}/100</h2> {/*Display the current hunger level*/}
-          </div>
-        </div>
+        <div className="col-1"></div>
       </div>
-      <div className="d-grid mx-auto col-1 ">
-        <FeedButton onClick={handleClick}> Feed </FeedButton>
+      <div className="d-grid gap-2 col-6 mx-auto mt-2">
+        <FeedButton onClick={handleClick}>Feed</FeedButton>
       </div>
-    </>
+    </div>
   );
 };
 

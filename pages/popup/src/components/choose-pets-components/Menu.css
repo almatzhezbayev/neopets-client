@@ -1,50 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
 .App {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  background-color: #f0f0f0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
 }
 
 .circle-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  width: 300px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 360px;
+  margin-bottom: 20px;
 }
 
 .circle-inner-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 
 .type-name {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin-top: 5px;
+  font-size: 14px;
+  color: #555;
 }
 
 .circle {
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  margin: 10px;
-  background-color: #ccc;
-  transition: background-color 0.3s ease;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
   cursor: pointer;
 }
 
+.circle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
 .highlighted {
-  background-color: rgb(107, 173, 255);
+  background-color: #6badff;
+  border-color: #3d8bff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(107, 173, 255, 0.5);
 }
 
 #button {
-  margin-top: 20px;
+  margin-top: 30px;
   width: 200px;
   height: 50px;
-  background-color: rgb(107, 173, 255);
+  background-color: #6badff;
+  color: white;
   border: none;
-  border-radius: 15px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#button:hover {
+  background-color: #3d8bff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+#button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }

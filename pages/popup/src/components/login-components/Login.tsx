@@ -35,7 +35,7 @@ const Login = ({ onSubmit, onSwitch }: Props) => {
     return newErrors;
   };
 
-  const handleSubmit = async (event: MouseEvent<HTMLDivElement>) => {
+  const handleSubmit = async (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -94,12 +94,12 @@ const Login = ({ onSubmit, onSwitch }: Props) => {
         Lost Password? <span>Click Here!</span>
       </div>
       <div className="submit-container">
-        <div className="submit" onClick={() => onSwitch('Sign Up')}>
+        <button className="submit" onClick={() => onSwitch('Sign Up')}>
           Sign Up
-        </div>
-        <div className="submit" onClick={handleSubmit}>
-          Submit
-        </div>
+        </button>
+        <button className="submit" onClick={handleSubmit}>
+          Login
+        </button>
       </div>
       {message && <div className="message">{message}</div>}
     </div>

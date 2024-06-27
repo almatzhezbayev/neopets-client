@@ -37,7 +37,7 @@ const manifest = Object.assign(
       default_icon: 'icon-34.png',
     },
     chrome_url_overrides: {
-      newtab: 'new-tab/index.html',
+      // newtab: 'new-tab/index.html',
     },
     commands: {
       "openPopup": {

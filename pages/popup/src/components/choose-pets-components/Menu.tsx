@@ -3,7 +3,7 @@ import './Menu.css';
 
 const MenuSelection = () => {
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
-  const circleCount: number = 8;
+  const circleCount: number = 6;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -30,6 +30,7 @@ const MenuSelection = () => {
 
   return (
     <div className="App">
+      <h1 className="page-title">Choose Your Pet</h1>
       <div className="circle-container">
         {[...Array(circleCount)].map((_, index) => (
           <div key={index} className="circle-inner-container">

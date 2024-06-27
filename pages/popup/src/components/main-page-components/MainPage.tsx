@@ -1,15 +1,15 @@
 import { useUserData } from '../../hooks/useUserData';
 import PetImage from './PetImage';
 import HungerBarAndFeedButton from './HungerBarAndFeedButton';
+import { FaPaw } from 'react-icons/fa';
+import './MainPage.css';
 
 const MainPage = () => {
   const APIURL = import.meta.env.VITE_API_WORKING_URL;
-  // Fetch user data from API using custom hook
   const { user, isLoading, isError } = useUserData(APIURL);
 
-  // Render a loading message while the page is fetching data
   if (isLoading) {
-    return <h1 className="text-center">Page Loading</h1>;
+    return <h1 className="text-center">Loading your pet...</h1>;
   }
 
   if (isError) {
@@ -17,20 +17,36 @@ const MainPage = () => {
   }
 
   return (
-    <>
-      <h3 className="text-end">{user!.user_info.username}</h3>
-      <div className="spacing">
-        <PetImage imageURL={user!.user_pet_info.pet_image}></PetImage>
-        <h3 className="text-center">{user!.user_pet_info.pet_name}</h3>
+    <div className="container my-4">
+      <div className="row">
+        <div className="col-12">
+          <h3 className="custom-heading text-end mb-4">Welcome, {user!.user_info.username}!</h3>
+        </div>
       </div>
-      <div>
-        <HungerBarAndFeedButton
-          decr={1}
-          ms={100000}
-          feedingIncr={10}
-          initialPetHunger={user!.user_pet_info.pet_hunger}></HungerBarAndFeedButton>
+      <div className="row justify-content-center">
+        <div className="col-md-8 col-lg-6">
+          <div className="card custom-card shadow-lg">
+            <div className="card-body">
+              <div className="text-center mb-4">
+                <PetImage imageURL={user!.user_pet_info.pet_image} />
+              </div>
+              <h3 className="custom-heading text-center mb-4">
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <FaPaw className="me-2" style={{ marginRight: '5px' }} />
+                  {user!.user_pet_info.pet_name}
+                </span>
+              </h3>
+              <HungerBarAndFeedButton
+                decr={1}
+                ms={1000000}
+                feedingIncr={10}
+                initialPetHunger={user!.user_pet_info.pet_hunger}
+              />
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 };
 
