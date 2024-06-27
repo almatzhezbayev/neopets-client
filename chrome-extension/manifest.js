@@ -39,6 +39,15 @@ const manifest = Object.assign(
     chrome_url_overrides: {
       newtab: 'new-tab/index.html',
     },
+    commands: {
+      "openPopup": {
+        "suggested_key": {
+          "default": "Ctrl+Shift+H",
+          "mac": "Command+Shift+H"
+        },
+        "description": "Open the popup window" 
+      }
+    },
     icons: {
       128: 'icon-128.png',
     },
