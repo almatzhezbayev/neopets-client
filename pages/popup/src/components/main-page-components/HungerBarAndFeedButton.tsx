@@ -103,7 +103,7 @@ const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Pro
                 color: 'black',
                 fontWeight: 'bold',
               }}>
-              Hunger: {hungerLevel}%
+              Fullness: {hungerLevel}%
             </div>
           </div>
         </div>
