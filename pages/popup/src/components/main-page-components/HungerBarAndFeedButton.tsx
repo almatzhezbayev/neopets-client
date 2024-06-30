@@ -8,9 +8,10 @@ interface Props {
   ms: number; // The length of each tick in milliseconds
   feedingIncr: number; // The amount to increase the pet's hunger by when fed
   initialPetHunger: number; // The pet's initial hunger level
+  onFeed: () => void;
 }
 
-const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Props) => {
+const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger, onFeed }: Props) => {
   // Define a state variable for the pet's current hunger level
   const [hungerLevel, setHungerLevel] = useState(initialPetHunger);
 
@@ -25,6 +26,8 @@ const HungerBarAndFeedButton = ({ decr, ms, feedingIncr, initialPetHunger }: Pro
   const handleClick = () => {
     // First update frontend hunger bar
     updateHungerBar();
+    // Update experience points
+    onFeed();
     // Update backend hunger
     // axios
     //   .put(import.meta.env.VITE_API_LOCAL_MAINMENU_URL, {
