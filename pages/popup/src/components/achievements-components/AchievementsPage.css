@@ -1,0 +1,42 @@
+.achievements-list {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-radius: 15px;
+}
+
+.achievement.unlocked {
+  background-color: #e6ffe6;
+}
+
+.achievement-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  background-color: #ccc;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.achievement-info {
+  flex-grow: 1;
+}
+
+.achievement-name {
+  font-weight: bold;
+  color: #4a4a4a;
+}
+
+.achievement-description {
+  font-size: 0.9em;
+  color: #666;
+}

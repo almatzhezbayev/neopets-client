@@ -49,7 +49,12 @@ const BackendTest = () => {
       <button type="button" className="btn btn-primary mr-3" onClick={getUser}>
         Get User
       </button>
-      <HungerBarAndFeedButton decr={1} ms={100000} feedingIncr={10} initialPetHunger={55}></HungerBarAndFeedButton>
+      <HungerBarAndFeedButton
+        onFeed={() => console.log('Fed')}
+        decr={1}
+        ms={100000}
+        feedingIncr={10}
+        initialPetHunger={55}></HungerBarAndFeedButton>
     </div>
   );
 };

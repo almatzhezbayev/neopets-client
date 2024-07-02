@@ -5,6 +5,7 @@ import Menu from './components/choose-pets-components/Menu';
 import Login from './components/login-components/Login';
 import SignUp from './components/login-components/SignUp';
 import TabNavigation from './components/navigation-components/TabNavigation';
+import AchievementsPage from './components/achievements-components/AchievementsPage';
 
 const Popup = () => {
   const [currentPage, setCurrentPage] = useState('Menu');
@@ -29,6 +30,7 @@ const Popup = () => {
         {currentPage === 'SignUp' && <SignUp onSwitch={handleSwitch} />}
         {currentPage === 'Login' && <Login onSwitch={handleSwitch} />}
         {currentPage === 'MainPage' && <MainPage />}
+        {currentPage === 'Achievements' && <AchievementsPage />}
       </div>
     </div>
   );
