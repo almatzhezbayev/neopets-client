@@ -1,20 +1,22 @@
 import React, { useState, ChangeEvent, MouseEvent } from 'react';
 import './LoginSignup.css';
 
-import emailIcon from './Assets/email.png';
+import userIcon from './Assets/person.png';
 import passwordIcon from './Assets/password.png';
+import Axios from 'axios';
 
 interface Props {
   onSwitch: (action: string) => void;
-  onSubmit?: (email: string, password: string) => void; // Optional prop for custom submit handling
+  onSubmit?: (name: string, password: string) => void; // Optional prop for custom submit handling
 }
 
 interface Errors {
-  email?: string;
+  name?: string;
   password?: string;
 }
 
 const Login = ({ onSubmit, onSwitch }: Props) => {
+  const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
@@ -22,11 +24,11 @@ const Login = ({ onSubmit, onSwitch }: Props) => {
 
   const validate = (): Errors => {
     const newErrors: Errors = {};
-    if (!email) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Email address is invalid';
-    }
+    // if (!email) {
+    //   newErrors.email = 'Email is required';
+    // } else if (!/\S+@\S+\.\S+/.test(email)) {
+    //   newErrors.email = 'Email address is invalid';
+    // }
     if (!password) {
       newErrors.password = 'Password is required';
     } else if (password.length < 6) {
@@ -35,32 +37,25 @@ const Login = ({ onSubmit, onSwitch }: Props) => {
     return newErrors;
   };
 
+
+
   const handleSubmit = async (event: MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-    } else {
-      if (onSubmit) {
-        onSubmit(email, password);
-      } else {
-        try {
-          setMessage('');
-          const response = await fetch('https://run.mocky.io/v3/27d737a1-c432-4825-9f37-cc3f47274eaa', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ email, password, action: 'Login' }),
-          });
-          const data = await response.json();
-          setMessage(data.message || 'Form submitted successfully!');
-        } catch (error) {
-          setMessage('An error occurred. Please try again.');
+    Axios.post('http://localhost:3001/api/login', {
+      username: name,
+      password: password,
+    })
+      .then(response => {
+        setMessage('form submitted!');
+      })
+      .catch(error => {
+        if (error.response.status !== 201) {
+          setMessage('wrong credentials');
         }
-      }
-    }
+      });
   };
+
+
+
 
   return (
     <div className="container">
@@ -70,14 +65,14 @@ const Login = ({ onSubmit, onSwitch }: Props) => {
       </div>
       <div className="inputs">
         <div className="input">
-          <img src={emailIcon} alt="Email Icon" />
+          <img src={userIcon} alt="User Icon" />
           <input
-            type="email"
-            placeholder="Email ID"
-            value={email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
+            type="text"
+            placeholder="Name"
+            value={name}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
           />
-          {errors.email && <div className="error">{errors.email}</div>}
+          {errors.name && <div className="error">{errors.name}</div>}
         </div>
         <div className="input">
           <img src={passwordIcon} alt="Password Icon" />
