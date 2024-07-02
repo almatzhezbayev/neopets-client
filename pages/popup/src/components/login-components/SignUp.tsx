@@ -23,55 +23,21 @@ const SignUp = ({ onSwitch }: Props) => {
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
 
-  const validate = (): Errors => {
-    const newErrors: Errors = {};
-    if (!name) {
-      newErrors.name = 'Name is required';
-    }
-    if (!email) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = 'Email address is invalid';
-    }
-    if (!password) {
-      newErrors.password = 'Password is required';
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-    }
-    return newErrors;
-  };
-
   const handleSubmit = async (event: MouseEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-    } else {
-      try {
-        setMessage('');
-        // const response = await fetch('https://run.mocky.io/v3/27d737a1-c432-4825-9f37-cc3f47274eaa', {
-        //   method: 'POST',
-        //   headers: {
-        //     'Content-Type': 'application/json',
-        //   },
-        //  body: JSON.stringify({ name, email, password, action: 'Sign Up' }),
-        //});
-        //const data = await response.json();
-        Axios.post('http://localhost:3001/api/signup', {
-          username : name,
-          password : password
-        });
-        setMessage( 'Form submitted successfully!');
-      } catch (error) {
-        setMessage('An error occurred. Please try again.');
-      }
-    }
-    
-    
+    Axios.post('http://localhost:3001/api/signup', {
+      username: name,
+      password: password,
+    })
+      .then(response => {
+        setMessage('form submitted!');
+      })
+      .catch(error => {
+        if (error.response.status !== 201) {
+          setMessage('wrong credentials');
+        }
+      });
   };
 
-
- 
   return (
     <div className="container">
       <div className="header">
