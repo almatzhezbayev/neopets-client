@@ -2,20 +2,19 @@
 
 .App {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   flex-direction: column;
   font-family: 'Poppins', sans-serif;
   padding: 20px;
+  height: 460px; /* Adjusted to fit within 500px height, leaving space for potential margins */
 }
 
 .page-title {
   font-size: 24px;
   font-weight: 600;
   color: #333;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .circle-container {
@@ -23,7 +22,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   max-width: 360px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .circle-inner-container {
@@ -33,14 +32,14 @@
 }
 
 .type-name {
-  margin-top: 5px;
+  margin-top: 8px;
   font-size: 14px;
   color: #555;
 }
 
 .circle {
-  width: 90px;
-  height: 90px;
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
   background-color: #fff;
   border: 2px solid #ddd;
@@ -62,7 +61,6 @@
 }
 
 #button {
-  margin-top: 30px;
   width: 200px;
   height: 50px;
   background-color: #6badff;

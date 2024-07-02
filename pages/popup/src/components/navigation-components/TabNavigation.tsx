@@ -14,8 +14,10 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ currentPage, handleNaviga
         <button
           key={tab}
           className={`tab ${currentPage === tab ? 'active' : ''}`}
-          onClick={() => handleNavigation(tab)}>
-          {tab}
+          onClick={() => handleNavigation(tab)}
+          title={tab} // This adds a tooltip with the full name
+        >
+          {tab === 'Achievements' ? 'Achieve...' : tab}
         </button>
       ))}
     </div>

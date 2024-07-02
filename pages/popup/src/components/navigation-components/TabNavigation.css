@@ -1,4 +1,3 @@
-/* TabNavigation.css */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 .tab-navigation {
@@ -8,8 +7,8 @@
   padding: 10px 10px 0;
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
-  width: 380px; /* Adjusted to fit within the 400px width */
-  margin: 0 auto; /* Center the navigation */
+  width: 380px;
+  margin: 0 auto;
 }
 
 .tab {
@@ -19,14 +18,17 @@
   background: none;
   cursor: pointer;
   font-family: 'Poppins', sans-serif;
-  font-size: 14px; /* Slightly larger font size */
+  font-size: 12px;
   font-weight: 600;
   color: #333;
   transition: all 0.3s ease;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
-  margin-right: 5px;
+  margin-right: 2px;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tab:last-child {
@@ -43,21 +45,14 @@
   box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Adjustments for popup container */
-.popup-container {
-  width: 100%;
-  max-width: 400px;
-  height: 500px;
-  font-family: 'Poppins', sans-serif;
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  margin: 0 auto;
-}
-
-.page-content {
-  padding: 20px;
-  height: calc(100% - 60px); /* Adjust based on your tab height */
-  overflow-y: auto;
+/* Responsive adjustments */
+@media (max-width: 400px) {
+  .tab-navigation {
+    width: 95%;
+  }
+  
+  .tab {
+    font-size: 11px;
+    padding: 8px 3px;
+  }
 }
