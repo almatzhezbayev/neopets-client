@@ -40,6 +40,7 @@ const MainPage = () => {
       }, 1000); // Hide the message after 1 second
       return () => clearTimeout(timer);
     }
+    return undefined; // Add this line
   }, [showLevelUp]);
 
   if (isLoading) {
