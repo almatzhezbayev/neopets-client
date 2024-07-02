@@ -66,7 +66,7 @@ const SignUp = ({ onSwitch }: Props) => {
       username : name,
       password : password
     });
-    alert("reach out to the end point");
+    
   };
 
 
