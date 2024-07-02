@@ -38,3 +38,13 @@ body {
   height: 100%;
   object-fit: cover;
 }
+
+.pet-name-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pet-name-icon {
+  margin-right: 5px;
+}

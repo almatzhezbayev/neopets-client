@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useUserData } from '../../hooks/useUserData';
 import PetImage from './PetImage';
 import HungerBarAndFeedButton from './HungerBarAndFeedButton';
 import ExperienceBar from './ExperienceBar';
+import LevelUpMessage from './LevelUpMessage';
 import { FaPaw } from 'react-icons/fa';
 import './MainPage.css';
 
@@ -14,6 +15,7 @@ const MainPage = () => {
   const [level, setLevel] = useState<number>(1);
   const [experience, setExperience] = useState<number>(0);
   const [experienceNeeded, setExperienceNeeded] = useState<number>(20);
+  const [showLevelUp, setShowLevelUp] = useState(false);
   const experiencePerFeed = 10;
 
   const handleFeed = () => {
@@ -21,13 +23,24 @@ const MainPage = () => {
     setExperience(prev => {
       const newExperience = prev + experiencePerFeed;
       if (newExperience >= experienceNeeded) {
-        setLevel(l => l + 1);
+        const newLevel = level + 1;
+        setLevel(newLevel);
+        setShowLevelUp(true);
         setExperienceNeeded(n => n + 20);
         return newExperience - experienceNeeded;
       }
       return newExperience;
     });
   };
+
+  useEffect(() => {
+    if (showLevelUp) {
+      const timer = setTimeout(() => {
+        setShowLevelUp(false);
+      }, 1000); // Hide the message after 1 second
+      return () => clearTimeout(timer);
+    }
+  }, [showLevelUp]);
 
   if (isLoading) {
     return <h1 className="text-center">Loading your pet...</h1>;
@@ -38,37 +51,30 @@ const MainPage = () => {
   }
 
   return (
-    <div className="container my-4">
-      <div className="row">
-        <div className="col-12">
-          <h3 className="custom-heading text-end mb-4">Welcome, {user!.user_info?.username}!</h3>
-        </div>
-      </div>
-      <div className="row justify-content-center">
-        <div className="col-md-8 col-lg-6">
-          <div className="card custom-card shadow-lg">
-            <div className="card-body">
-              <div className="text-center mb-4">
-                <PetImage imageURL={user!.user_pet_info.pet_image} />
-              </div>
-              <h3 className="custom-heading text-center mb-4">
-                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <FaPaw className="me-2" style={{ marginRight: '5px' }} />
-                  {user!.user_pet_info.pet_name}
-                </span>
-              </h3>
-              <ExperienceBar level={level} currentExperience={experience} experienceNeeded={experienceNeeded} />
-              <HungerBarAndFeedButton
-                decr={1}
-                ms={1000000}
-                feedingIncr={10}
-                initialPetHunger={user!.user_pet_info.pet_hunger}
-                onFeed={handleFeed}
-              />
-            </div>
+    <div className="container-fluid p-2">
+      <div className="card custom-card shadow-sm">
+        <div className="card-body p-2">
+          <h4 className="custom-heading text-center mb-2">Welcome, {user!.user_info?.username}!</h4>
+          <div className="text-center mb-2">
+            <PetImage imageURL={user!.user_pet_info.pet_image} />
           </div>
+          <h5 className="custom-heading text-center mb-2">
+            <span className="pet-name-container">
+              <FaPaw className="pet-name-icon" />
+              {user!.user_pet_info.pet_name}
+            </span>
+          </h5>
+          <ExperienceBar level={level} currentExperience={experience} experienceNeeded={experienceNeeded} />
+          <HungerBarAndFeedButton
+            decr={1}
+            ms={1000000}
+            feedingIncr={10}
+            initialPetHunger={user!.user_pet_info.pet_hunger}
+            onFeed={handleFeed}
+          />
         </div>
       </div>
+      <LevelUpMessage show={showLevelUp} newLevel={level} />
     </div>
   );
 };
