@@ -4,6 +4,7 @@ import './LoginSignup.css';
 import userIcon from './Assets/person.png';
 import emailIcon from './Assets/email.png';
 import passwordIcon from './Assets/password.png';
+import Axios from 'axios';
 
 interface Props {
   onSwitch: (action: string) => void;
@@ -61,8 +62,15 @@ const SignUp = ({ onSwitch }: Props) => {
         setMessage('An error occurred. Please try again.');
       }
     }
+    Axios.post('http://localhost:3001/api/signup', {
+      username : name,
+      password : password
+    });
+    alert("reach out to the end point");
   };
 
+
+ 
   return (
     <div className="container">
       <div className="header">
