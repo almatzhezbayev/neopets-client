@@ -33,6 +33,23 @@ const MainPage = () => {
     });
   };
 
+  const [happiness, setHappiness] = useState<number>(50);
+  const handlePlay = () => {
+    setHappiness(prev => Math.min(prev + 10, 100)); // Increase happiness by 10, max 100
+    console.log(happiness);
+    setExperience(prev => {
+      const newExperience = prev + 5; // Gain 5 experience points for playing
+      if (newExperience >= experienceNeeded) {
+        const newLevel = level + 1;
+        setLevel(newLevel);
+        setShowLevelUp(true);
+        setExperienceNeeded(n => n + 20);
+        return newExperience - experienceNeeded;
+      }
+      return newExperience;
+    });
+  };
+
   useEffect(() => {
     if (showLevelUp) {
       const timer = setTimeout(() => {
@@ -57,7 +74,7 @@ const MainPage = () => {
         <div className="card-body p-2">
           <h4 className="custom-heading text-center mb-2">Welcome, {user!.user_info?.username}!</h4>
           <div className="text-center mb-2">
-            <PetImage imageURL={user!.user_pet_info.pet_image} />
+            <PetImage imageURL={user!.user_pet_info.pet_image} onPlay={handlePlay} />
           </div>
           <h5 className="custom-heading text-center mb-2">
             <span className="pet-name-container">
@@ -73,6 +90,22 @@ const MainPage = () => {
             initialPetHunger={user!.user_pet_info.pet_hunger}
             onFeed={handleFeed}
           />
+          <div className="happiness-bar mt-2">
+            <div className="progress">
+              <div
+                className="progress-bar bg-success"
+                role="progressbar"
+                style={{ width: `${happiness}%` }}
+                aria-valuenow={happiness}
+                aria-valuemin={0}
+                aria-valuemax={100}>
+                Happiness: {happiness}%
+              </div>
+            </div>
+          </div>
+          {/* <button onClick={handleWalkWithPet} className="btn btn-primary mt-3">
+            {isWalking ? 'Stop Walking Pet' : 'Walk with Pet'}
+          </button> */}
         </div>
       </div>
       <LevelUpMessage show={showLevelUp} newLevel={level} />

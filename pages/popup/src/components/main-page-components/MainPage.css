@@ -31,12 +31,38 @@ body {
   overflow: hidden;
   border-radius: 50%;
   border: 4px solid #4a4a4a;
+  cursor: pointer;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.pet-image-container:hover,
+.pet-image-container:focus {
+  transform: scale(1.05);
+  outline: none; /* Remove default focus outline */
+}
+
+.pet-image-container:focus {
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5); /* Add a focus indicator */
 }
 
 .pet-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.animate-bounce {
+  animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.happiness-bar {
+  margin-top: 10px;
 }
 
 .pet-name-container {
