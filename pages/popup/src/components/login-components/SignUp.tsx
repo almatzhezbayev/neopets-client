@@ -49,23 +49,24 @@ const SignUp = ({ onSwitch }: Props) => {
     } else {
       try {
         setMessage('');
-        const response = await fetch('https://run.mocky.io/v3/27d737a1-c432-4825-9f37-cc3f47274eaa', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ name, email, password, action: 'Sign Up' }),
+        // const response = await fetch('https://run.mocky.io/v3/27d737a1-c432-4825-9f37-cc3f47274eaa', {
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //   },
+        //  body: JSON.stringify({ name, email, password, action: 'Sign Up' }),
+        //});
+        //const data = await response.json();
+        Axios.post('http://localhost:3001/api/signup', {
+          username : name,
+          password : password
         });
-        const data = await response.json();
-        setMessage(data.message || 'Form submitted successfully!');
+        setMessage( 'Form submitted successfully!');
       } catch (error) {
         setMessage('An error occurred. Please try again.');
       }
     }
-    Axios.post('http://localhost:3001/api/signup', {
-      username : name,
-      password : password
-    });
+    
     
   };
 
