@@ -54,7 +54,21 @@ const MainPage = () => {
   };
 
   const handleWalkWithPet = () => {
-    console.log('Walking In Progress');
+    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
+      chrome.tabs.sendMessage(
+        tabs[0].id!,
+        {
+          action: 'startWalking',
+          petImage: user!.user_pet_info.pet_image,
+        },
+        () => {
+          // This callback runs after the message is sent
+          setTimeout(() => {
+            window.close();
+          }, 100); // 100ms delay to ensure message is sent
+        },
+      );
+    });
   };
 
   if (isLoading) {
