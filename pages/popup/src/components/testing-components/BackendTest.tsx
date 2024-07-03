@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import HungerBarAndFeedButton from '../main-page-components/HungerBarAndFeedButton';
+import HungerBar from '../main-page-components/HungerBar';
 
 const BackendTest = () => {
   const [num, setNum] = useState(1);
@@ -49,12 +49,7 @@ const BackendTest = () => {
       <button type="button" className="btn btn-primary mr-3" onClick={getUser}>
         Get User
       </button>
-      <HungerBarAndFeedButton
-        onFeed={() => console.log('Fed')}
-        decr={1}
-        ms={100000}
-        feedingIncr={10}
-        initialPetHunger={55}></HungerBarAndFeedButton>
+      <HungerBar hungerLevel={50}></HungerBar>
     </div>
   );
 };

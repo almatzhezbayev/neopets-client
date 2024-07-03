@@ -38,6 +38,21 @@ const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
     }
   };
 
+  // const handleSubmitBackend = async () => {
+  //   Axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
+  //     username: name,
+  //     password: password,
+  //   })
+  //     .then(response => {
+  //       onSwitch('login');
+  //     })
+  //     .catch(error => {
+  //       if (error.response.status !== 201) {
+  //         setMessage('wrong credentials');
+  //       }
+  //     });
+  // };
+
   const handleSubmit = async () => {
     const success = await handleSubmitBackend();
     if (success) {

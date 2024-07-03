@@ -5,7 +5,7 @@ interface Props {
 
 const FeedButton = ({ onClick, children }: Props) => {
   return (
-    <button type="button" className="btn custom-button" onClick={onClick} style={{ height: '50px' }}>
+    <button type="button" className="btn custom-button w-100" onClick={onClick} style={{ height: '50px' }}>
       {children}
     </button>
   );

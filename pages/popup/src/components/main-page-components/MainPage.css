@@ -74,3 +74,30 @@ body {
 .pet-name-icon {
   margin-right: 5px;
 }
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.button-container .row {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.button-container .col-6 {
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+.walk-button {
+  background-color: #007bff !important; /* Blue color */
+  border-color: #007bff !important;
+  color: white !important;
+}
+
+.walk-button:hover {
+  background-color: #0056b3 !important;
+  border-color: #004085 !important;
+}
