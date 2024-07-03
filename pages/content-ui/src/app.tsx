@@ -28,7 +28,12 @@ const App: React.FC = () => {
     };
   }, []);
 
-  return <>{isWalking && <WalkingPet isWalking={isWalking} petImage={petImage} />}</>;
+  const handleStopWalking = () => {
+    setIsWalking(false);
+    chrome.runtime.sendMessage({ action: 'stopWalking' });
+  };
+
+  return <>{isWalking && <WalkingPet isWalking={isWalking} petImage={petImage} onStopWalking={handleStopWalking} />}</>;
 };
 
 export default App;

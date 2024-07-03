@@ -8,14 +8,24 @@ exampleThemeStorage.get().then(theme => {
 console.log('background loaded');
 console.log("Edited");
 
+function openPopup() {
+  chrome.windows.create({
+    url: chrome.runtime.getURL('popup/index.html'),
+    type: 'popup',
+    width: 415,
+    height: 550
+  })
+}
+
 chrome.commands.onCommand.addListener((command) => {
-  if (command === 'openPopup') { // Ensure this matches the command name in manifest.json
-    chrome.windows.create({
-      url: chrome.runtime.getURL('popup/index.html'), // Path to your popup HTML file
-      type: 'popup',
-      width: 400,
-      height: 500
-    });
+  if (command === 'openPopup') {
+    openPopup();
+  }
+});
+
+chrome.runtime.onMessage.addListener((message) => {
+  if (message.action === 'stopWalking') {
+    openPopup();
   }
 });
 

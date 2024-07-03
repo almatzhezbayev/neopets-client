@@ -62,10 +62,9 @@ const MainPage = () => {
           petImage: user!.user_pet_info.pet_image,
         },
         () => {
-          // This callback runs after the message is sent
           setTimeout(() => {
             window.close();
-          }, 100); // 100ms delay to ensure message is sent
+          }, 100);
         },
       );
     });
