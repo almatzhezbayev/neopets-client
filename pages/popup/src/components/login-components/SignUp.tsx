@@ -8,6 +8,7 @@ import Axios from 'axios';
 
 interface Props {
   onSwitch: (action: string) => void;
+  handleSubmitFrontend: () => void;
 }
 
 interface Errors {
@@ -16,26 +17,32 @@ interface Errors {
   password?: string;
 }
 
-const SignUp = ({ onSwitch }: Props) => {
+const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
 
-  const handleSubmit = async (event: MouseEvent<HTMLDivElement>) => {
-    Axios.post('http://localhost:3001/api/signup', {
-      username: name,
-      password: password,
-    })
-      .then(response => {
-        setMessage('form submitted!');
-      })
-      .catch(error => {
-        if (error.response.status !== 201) {
-          setMessage('wrong credentials');
-        }
+  const handleSubmitBackend = async () => {
+    try {
+      await Axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
+        username: name,
+        password: password,
       });
+      setMessage('Form submitted successfully!');
+      return true;
+    } catch (error) {
+      setMessage('Error submitting form. Please try again.');
+      return false;
+    }
+  };
+
+  const handleSubmit = async () => {
+    const success = await handleSubmitBackend();
+    if (success) {
+      handleSubmitFrontend();
+    }
   };
 
   return (
