@@ -1,10 +1,9 @@
-import React, { useState, ChangeEvent, MouseEvent } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import './LoginSignup.css';
 
 import userIcon from './Assets/person.png';
-import emailIcon from './Assets/email.png';
 import passwordIcon from './Assets/password.png';
-import Axios from 'axios';
+import axios from 'axios';
 
 interface Props {
   onSwitch: (action: string) => void;
@@ -12,22 +11,58 @@ interface Props {
 }
 
 interface Errors {
-  name?: string;
-  email?: string;
+  username?: string;
   password?: string;
+  repeatPassword?: string;
 }
 
 const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
-  const [name, setName] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
+  const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
+  const [repeatPassword, setRepeatPassword] = useState<string>('');
+
+  const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setUsername(e.target.value);
+    setErrors(prev => ({ ...prev, username: undefined }));
+  };
+
+  const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const newPassword = e.target.value;
+    setPassword(newPassword);
+    // Clear the password error when typing
+    setErrors(prev => ({ ...prev, password: undefined }));
+  };
+
+  const handleRepeatPasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setRepeatPassword(e.target.value);
+    if (e.target.value !== password) {
+      setErrors(prev => ({ ...prev, repeatPassword: 'Passwords do not match' }));
+    } else {
+      setErrors(prev => ({ ...prev, repeatPassword: undefined }));
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: Errors = {};
+    if (!username.trim()) {
+      newErrors.username = 'Username is required';
+    }
+    if (password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters long';
+    }
+    if (password !== repeatPassword) {
+      newErrors.repeatPassword = 'Passwords do not match';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmitBackend = async () => {
     try {
-      await Axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
-        username: name,
+      await axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
+        username: username,
         password: password,
       });
       setMessage('Form submitted successfully!');
@@ -38,30 +73,18 @@ const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
     }
   };
 
-  // const handleSubmitBackend = async () => {
-  //   Axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
-  //     username: name,
-  //     password: password,
-  //   })
-  //     .then(response => {
-  //       onSwitch('login');
-  //     })
-  //     .catch(error => {
-  //       if (error.response.status !== 201) {
-  //         setMessage('wrong credentials');
-  //       }
-  //     });
-  // };
-
-  const handleSubmit = async () => {
-    const success = await handleSubmitBackend();
-    if (success) {
-      handleSubmitFrontend();
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (validateForm()) {
+      const success = await handleSubmitBackend();
+      if (success) {
+        handleSubmitFrontend();
+      }
     }
   };
 
   return (
-    <div className="container">
+    <form className="container" onSubmit={handleSubmit}>
       <div className="header">
         <div className="text">Sign Up</div>
         <div className="underline"></div>
@@ -71,43 +94,61 @@ const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
           <img src={userIcon} alt="User Icon" />
           <input
             type="text"
-            placeholder="Name"
-            value={name}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setName(e.target.value)}
+            placeholder="Username"
+            value={username}
+            onChange={handleUsernameChange}
+            aria-invalid={!!errors.username}
+            aria-describedby="username-error"
           />
-          {errors.name && <div className="error">{errors.name}</div>}
-        </div>
-        <div className="input">
-          <img src={emailIcon} alt="Email Icon" />
-          <input
-            type="email"
-            placeholder="Email ID"
-            value={email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-          />
-          {errors.email && <div className="error">{errors.email}</div>}
+          {errors.username && (
+            <div id="username-error" className="error">
+              {errors.username}
+            </div>
+          )}
         </div>
         <div className="input">
           <img src={passwordIcon} alt="Password Icon" />
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Password (min. 8 characters)"
             value={password}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+            onChange={handlePasswordChange}
+            aria-invalid={!!errors.password}
+            aria-describedby="password-error"
           />
-          {errors.password && <div className="error">{errors.password}</div>}
+          {errors.password && (
+            <div id="password-error" className="error">
+              {errors.password}
+            </div>
+          )}
+        </div>
+        <div className="input">
+          <img src={passwordIcon} alt="Password Icon" />
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            value={repeatPassword}
+            onChange={handleRepeatPasswordChange}
+            aria-invalid={!!errors.repeatPassword}
+            aria-describedby="repeat-password-error"
+          />
+          {errors.repeatPassword && (
+            <div id="repeat-password-error" className="error">
+              {errors.repeatPassword}
+            </div>
+          )}
         </div>
       </div>
       <div className="submit-container">
-        <div className="submit" onClick={() => onSwitch('Login')}>
-          Login
-        </div>
-        <div className="submit" onClick={handleSubmit}>
+        <button type="button" className="submit" onClick={() => onSwitch('Login')}>
+          Go to Login Page
+        </button>
+        <button type="submit" className="submit">
           Submit
-        </div>
+        </button>
       </div>
       {message && <div className="message">{message}</div>}
-    </div>
+    </form>
   );
 };
 

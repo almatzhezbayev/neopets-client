@@ -1,95 +1,122 @@
-import React, { useState, ChangeEvent, MouseEvent } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import './LoginSignup.css';
-import Axios from 'axios';
+import axios from 'axios';
 
 import userIcon from './Assets/person.png';
 import passwordIcon from './Assets/password.png';
 
 interface Props {
   onSwitch: (action: string) => void;
-  onSubmit?: (email: string, password: string) => void; // Optional prop for custom submit handling
 }
 
 interface Errors {
-  email?: string;
+  username?: string;
   password?: string;
 }
 
-const Login = ({ onSubmit, onSwitch }: Props) => {
+const Login = ({ onSwitch }: Props) => {
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
 
-  // const validate = (): Errors => {
-  //   const newErrors: Errors = {};
-  //   if (!email) {
-  //     newErrors.email = 'Email is required';
-  //   } else if (!/\S+@\S+\.\S+/.test(email)) {
-  //     newErrors.email = 'Email address is invalid';
-  //   }
-  //   if (!password) {
-  //     newErrors.password = 'Password is required';
-  //   } else if (password.length < 6) {
-  //     newErrors.password = 'Password must be at least 6 characters';
-  //   }
-  //   return newErrors;
-  // };
+  const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setUsername(e.target.value);
+    setErrors(prev => ({ ...prev, username: undefined }));
+  };
 
-  const handleSubmit = async (event: MouseEvent<HTMLButtonElement>) => {
+  const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value);
+    setErrors(prev => ({ ...prev, password: undefined }));
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: Errors = {};
+    if (!username.trim()) {
+      newErrors.username = 'Username is required';
+    }
+    if (!password) {
+      newErrors.password = 'Password is required';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    try {
-      const response = await Axios.post('http://localhost:3001/api/login', { username, password });
-      const token = response.data.token;
-      alert('Login successful');
-      setUsername('');
-      setPassword('');
-      window.location.reload();
-      localStorage.setItem('token', token);
-    } catch (error) {
-      console.log('Login Error', error);
+    if (validateForm()) {
+      try {
+        const response = await axios.post('http://localhost:3001/api/login', { username, password });
+        const token = response.data.token;
+        setMessage('Login successful');
+        setUsername('');
+        setPassword('');
+        localStorage.setItem('token', token);
+        // Consider using a more React-friendly way to handle navigation/page refresh
+      } catch (error) {
+        console.log('Login Error', error);
+        setMessage('Login failed. Please check your credentials and try again.');
+      }
     }
   };
 
   return (
-    <div className="container">
+    <form className="container" onSubmit={handleSubmit}>
       <div className="header">
         <div className="text">Login</div>
         <div className="underline"></div>
       </div>
       <div className="inputs">
         <div className="input">
-          <img src={userIcon} alt="Email Icon" />
+          <img src={userIcon} alt="Username Icon" />
           <input
-            type="email"
-            placeholder="username"
+            id="username"
+            type="text"
+            placeholder="Username"
             value={username}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setUsername(e.target.value)}
+            onChange={handleUsernameChange}
+            aria-invalid={!!errors.username}
+            aria-describedby="username-error"
           />
-          {errors.email && <div className="error">{errors.email}</div>}
+          {errors.username && (
+            <div id="username-error" className="error">
+              {errors.username}
+            </div>
+          )}
         </div>
         <div className="input">
           <img src={passwordIcon} alt="Password Icon" />
           <input
+            id="password"
             type="password"
-            placeholder="password"
+            placeholder="Password"
             value={password}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
+            onChange={handlePasswordChange}
+            aria-invalid={!!errors.password}
+            aria-describedby="password-error"
           />
-          {errors.password && <div className="error">{errors.password}</div>}
+          {errors.password && (
+            <div id="password-error" className="error">
+              {errors.password}
+            </div>
+          )}
         </div>
       </div>
       <div className="submit-container">
-        <button className="submit" onClick={handleSubmit}>
+        <button type="button" className="submit" onClick={() => onSwitch('Sign Up')}>
+          Sign Up
+        </button>
+        <button type="submit" className="submit">
           Login
         </button>
       </div>
-      <div className="forgot-password">New here?</div>
-      <div className="login" onClick={() => onSwitch('Sign Up')}>
-        Sign Up
-      </div>
-      {message && <div className="message">{message}</div>}
-    </div>
+      {message && (
+        <div className="message" role="alert">
+          {message}
+        </div>
+      )}
+    </form>
   );
 };
+
 export default Login;

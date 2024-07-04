@@ -113,6 +113,11 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.submit:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 173, 255, 0.5);
+}
+
 .error {
   position: absolute;
   bottom: -20px; /* Position just below the input */
