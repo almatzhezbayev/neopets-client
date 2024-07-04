@@ -25,6 +25,18 @@ const MainPage = () => {
       experiencePerPlay: 5,
     });
 
+  // idle animation after ten seconds
+  const [shouldWiggle, setShouldWiggle] = useState(false);
+
+  useEffect(() => {
+    const wiggleInterval = setInterval(() => {
+      setShouldWiggle(true);
+      setTimeout(() => setShouldWiggle(false), 1000); // Wiggle for 1 second
+    }, 5000); // Trigger every 5 seconds
+
+    return () => clearInterval(wiggleInterval);
+  }, []);
+
   const [hungerLevel, setHungerLevel] = useState(50); // default value while fetching data
 
   useEffect(() => {
@@ -84,7 +96,7 @@ const MainPage = () => {
         <div className="card-body p-2">
           <h4 className="custom-heading text-center mb-2">Welcome, {user!.user_info?.username}!</h4>
           <div className="text-center mb-2">
-            <PetImage imageURL={user!.user_pet_info.pet_image} onPlay={handlePlay} />
+            <PetImage imageURL={user!.user_pet_info.pet_image} onPlay={handlePlay} shouldWiggle={shouldWiggle} />
           </div>
           <h5 className="custom-heading text-center mb-2">
             <span className="pet-name-container">

@@ -52,6 +52,7 @@ body {
   object-fit: cover;
 }
 
+/* Play animation */
 .animate-bounce {
   animation: bounce 0.5s;
 }
@@ -61,9 +62,6 @@ body {
   50% { transform: translateY(-20px); }
 }
 
-.happiness-bar {
-  margin-top: 10px;
-}
 
 .pet-name-container {
   display: inline-flex;
@@ -100,4 +98,17 @@ body {
 .walk-button:hover {
   background-color: #0056b3 !important;
   border-color: #004085 !important;
+}
+
+/* Idle animation */
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out;
 }

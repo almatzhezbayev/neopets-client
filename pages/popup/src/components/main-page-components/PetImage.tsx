@@ -3,15 +3,16 @@ import React, { useState, KeyboardEvent } from 'react';
 interface Props {
   imageURL: string;
   onPlay: () => void;
+  shouldWiggle: boolean;
 }
 
-const PetImage = ({ imageURL, onPlay }: Props) => {
-  const [isAnimating, setIsAnimating] = useState(false);
+const PetImage = ({ imageURL, onPlay, shouldWiggle }: Props) => {
+  const [isBouncing, setIsBouncing] = useState(false);
 
   const handleInteraction = () => {
-    setIsAnimating(true);
+    setIsBouncing(true);
     onPlay();
-    setTimeout(() => setIsAnimating(false), 500); // Reset animation after 500ms
+    setTimeout(() => setIsBouncing(false), 500); // Bounce for 500ms
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -23,13 +24,13 @@ const PetImage = ({ imageURL, onPlay }: Props) => {
 
   return (
     <div
-      className="pet-image-container"
+      className={`pet-image-container ${shouldWiggle ? 'animate-wiggle' : ''}`}
       onClick={handleInteraction}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="button"
       aria-label="Play with pet">
-      <img src={imageURL} alt="Pet" className={`pet-image ${isAnimating ? 'animate-bounce' : ''}`} />
+      <img src={imageURL} alt="Pet" className={`pet-image ${isBouncing ? 'animate-bounce' : ''}`} />
     </div>
   );
 };
