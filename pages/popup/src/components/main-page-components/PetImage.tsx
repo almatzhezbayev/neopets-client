@@ -3,10 +3,10 @@ import React, { useState, KeyboardEvent } from 'react';
 interface Props {
   imageURL: string;
   onPlay: () => void;
-  shouldWiggle: boolean;
+  currentAnimation: string;
 }
 
-const PetImage = ({ imageURL, onPlay, shouldWiggle }: Props) => {
+const PetImage = ({ imageURL, onPlay, currentAnimation }: Props) => {
   const [isBouncing, setIsBouncing] = useState(false);
 
   const handleInteraction = () => {
@@ -24,7 +24,7 @@ const PetImage = ({ imageURL, onPlay, shouldWiggle }: Props) => {
 
   return (
     <div
-      className={`pet-image-container ${shouldWiggle ? 'animate-wiggle' : ''}`}
+      className={`pet-image-container ${currentAnimation ? `animate-${currentAnimation}` : ''}`}
       onClick={handleInteraction}
       onKeyDown={handleKeyDown}
       tabIndex={0}

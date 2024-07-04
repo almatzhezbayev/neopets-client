@@ -25,16 +25,19 @@ const MainPage = () => {
       experiencePerPlay: 5,
     });
 
-  // idle animation after ten seconds
-  const [shouldWiggle, setShouldWiggle] = useState(false);
+  // random idle animation every 5 seconds
+  const animations = ['wiggle', 'blink', 'spin', 'color-shift', 'grow'];
+  const [currentAnimation, setCurrentAnimation] = useState('');
 
   useEffect(() => {
-    const wiggleInterval = setInterval(() => {
-      setShouldWiggle(true);
-      setTimeout(() => setShouldWiggle(false), 1000); // Wiggle for 1 second
+    const animationInterval = setInterval(() => {
+      const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+      setCurrentAnimation(randomAnimation);
+      setTimeout(() => setCurrentAnimation(''), 1000); // Animation duration
     }, 5000); // Trigger every 5 seconds
 
-    return () => clearInterval(wiggleInterval);
+    return () => clearInterval(animationInterval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [hungerLevel, setHungerLevel] = useState(50); // default value while fetching data
@@ -96,7 +99,11 @@ const MainPage = () => {
         <div className="card-body p-2">
           <h4 className="custom-heading text-center mb-2">Welcome, {user!.user_info?.username}!</h4>
           <div className="text-center mb-2">
-            <PetImage imageURL={user!.user_pet_info.pet_image} onPlay={handlePlay} shouldWiggle={shouldWiggle} />
+            <PetImage
+              imageURL={user!.user_pet_info.pet_image}
+              onPlay={handlePlay}
+              currentAnimation={currentAnimation}
+            />
           </div>
           <h5 className="custom-heading text-center mb-2">
             <span className="pet-name-container">
