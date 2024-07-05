@@ -33,7 +33,7 @@ const Popup = () => {
       <SignupSuccessMessage show={showSignupSuccess} onClose={handleCloseSignupSuccess} />
       <TabNavigation currentPage={currentPage} handleNavigation={handleNavigation} />
       <div className="page-content">
-        {currentPage === 'Menu' && <Menu />}
+        {currentPage === 'Menu' && <Menu handleNavigation={handleNavigation} />}
         {currentPage === 'SignUp' && (
           <SignUp handleNavigation={handleNavigation} handleSubmitFrontend={handleSubmitFrontend} />
         )}

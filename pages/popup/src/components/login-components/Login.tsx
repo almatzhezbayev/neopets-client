@@ -49,7 +49,9 @@ const Login = ({ handleNavigation }: Props) => {
         const response = await axios.post('http://localhost:3001/api/login', { username, password });
         if (response.status === 200 && response.data.token) {
           const { token, hasPet } = response.data;
-          localStorage.setItem('token', token);
+          chrome.storage.local.set({ token: token, username: username }, function () {
+            console.log('User data stored');
+          });
           if (hasPet) {
             handleNavigation('MainPage');
           } else {

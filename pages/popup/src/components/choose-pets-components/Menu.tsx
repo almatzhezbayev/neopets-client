@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './Menu.css';
+import axios from 'axios';
 
-const MenuSelection = () => {
+interface Props {
+  handleNavigation: (pageName: string) => void;
+}
+
+const MenuSelection = ({ handleNavigation }: Props) => {
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
+  const [username, setUsername] = useState<string>('');
   const circleCount: number = 6;
 
   useEffect(() => {
@@ -20,12 +26,31 @@ const MenuSelection = () => {
     };
   }, []);
 
+  useEffect(() => {
+    chrome.storage.local.get(['username'], function (result) {
+      if (result.username) {
+        setUsername(result.username);
+      }
+    });
+  }, []);
+
   const handleCircleClick = (index: number) => {
     setHighlightedIndex(index);
   };
 
-  const choosePet = () => {
-    alert(highlightedIndex);
+  const choosePet = async (): Promise<void> => {
+    try {
+      const response = await axios.put<{ message: string; species: string }>('http://localhost:3001/api/chooseMenu', {
+        username: username,
+        species_index: highlightedIndex,
+      });
+
+      alert(`Pet chosen successfully! Your new pet is a ${response.data.species}.`);
+      handleNavigation('MainPage');
+    } catch (error) {
+      console.error('Error choosing pet:', error);
+      alert('Failed to choose pet. Please try again.');
+    }
   };
 
   return (
