@@ -11,6 +11,17 @@ const MenuSelection = ({ handleNavigation }: Props) => {
   const [username, setUsername] = useState<string>('');
   const circleCount: number = 6;
 
+  const petImages = [
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2cDRryYjBtHucO-krFCCD9aoNo-iyiaPMGw&s',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAjO5IyBXIzWO64D2uB7-ojpcdkm5f05qu3w&s',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKZNGSnTLmfct91uTtZyEZ0W18pM7XZvaph5OxcEjVoHyo_dx0VmZrK_iesPkUif3KKXM& usqp=CAU',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTolnvL21MGRxZNe8x_XX1TR3-5k8kmB3eaHg&s',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjCb-OysbKTHu3Kx3RQoJT94EaYbwO_hHHAQ&s',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyrhzrelHFkIBBwqkWIUeVFnTFvhA8GUNEA&s',
+  ];
+
+  const petNames = ['Aisha', 'Shoyru', 'Kacheek', 'Kougra', 'JubJub', 'Eyrie'];
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') {
@@ -57,18 +68,17 @@ const MenuSelection = ({ handleNavigation }: Props) => {
     <div className="App">
       <h1 className="page-title">Choose Your Pet</h1>
       <div className="circle-container">
-        {[...Array(circleCount)].map((_, index) => (
+        {petImages.map((image, index) => (
           <div key={index} className="circle-inner-container">
-            {' '}
-            {/* Correct placement of key */}
             <div
-              role="button" // Indicate the div acts as a button
+              role="button"
               className={`circle ${index === highlightedIndex ? 'highlighted' : ''}`}
               onClick={() => handleCircleClick(index)}
-              tabIndex={0} // Make it focusable
-              onKeyDown={event => event.key === 'Enter' && handleCircleClick(index)} // Trigger on Enter key
-            ></div>
-            <div className="type-name">Pet {index + 1}</div>
+              tabIndex={0}
+              onKeyDown={event => event.key === 'Enter' && handleCircleClick(index)}>
+              <img src={image} alt={`${petNames[index]}`} className="pet-image" />
+            </div>
+            <div className="type-name">{petNames[index]}</div>
           </div>
         ))}
       </div>

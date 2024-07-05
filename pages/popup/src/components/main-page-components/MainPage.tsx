@@ -10,7 +10,11 @@ import WalkButton from './WalkButton';
 import { FaPaw } from 'react-icons/fa';
 import './MainPage.css';
 
-const MainPage = () => {
+interface Props {
+  handleNavigation: (pageName: string) => void;
+}
+
+const MainPage = ({ handleNavigation }: Props) => {
   const APIURL = import.meta.env.VITE_API_WORKING_URL;
   console.log(APIURL);
   const { user, isLoading, isError } = useUserData(APIURL);
@@ -85,6 +89,13 @@ const MainPage = () => {
     });
   };
 
+  const handleLogout = () => {
+    chrome.storage.local.remove(['token', 'username'], () => {
+      console.log('User data removed');
+      handleNavigation('Login');
+    });
+  };
+
   if (isLoading) {
     return <h1 className="text-center">Loading your pet...</h1>;
   }
@@ -97,7 +108,12 @@ const MainPage = () => {
     <div className="container-fluid p-2">
       <div className="card custom-card shadow-sm">
         <div className="card-body p-2">
-          <h4 className="custom-heading text-center mb-2">Welcome, {user!.user_info?.username}!</h4>
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <h4 className="custom-heading mb-0">Welcome, {user!.user_info?.username}!</h4>
+            <button className="btn btn-danger btn-sm logout-button" onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
           <div className="text-center mb-2">
             <PetImage
               imageURL={user!.user_pet_info.pet_image}

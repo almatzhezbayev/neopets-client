@@ -38,7 +38,7 @@ const Popup = () => {
           <SignUp handleNavigation={handleNavigation} handleSubmitFrontend={handleSubmitFrontend} />
         )}
         {currentPage === 'Login' && <Login handleNavigation={handleNavigation} />}
-        {currentPage === 'MainPage' && <MainPage />}
+        {currentPage === 'MainPage' && <MainPage handleNavigation={handleNavigation} />}
         {currentPage === 'Achievements' && <AchievementsPage />}
       </div>
     </div>
