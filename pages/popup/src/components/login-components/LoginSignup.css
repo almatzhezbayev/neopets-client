@@ -42,8 +42,8 @@ body {
 
 .input {
   position: relative;
-  height: auto; /* Remove fixed height */
-  margin-bottom: 25px; /* Increase margin to accommodate error message */
+  height: auto;
+  margin-bottom: 25px;
 }
 
 .input img {
@@ -120,7 +120,7 @@ body {
 
 .error {
   position: absolute;
-  bottom: -20px; /* Position just below the input */
+  bottom: -20px;
   left: 10px;
   color: #ff4d4d;
   font-size: 12px;
@@ -131,4 +131,25 @@ body {
   margin-top: 20px;
   font-size: 14px;
   color: #4caf50;
+}
+
+/* New styles for password visibility toggle */
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  z-index: 2;
+  font-size: 16px;
+}
+
+.password-toggle:hover {
+  color: #6badff;
+}
+
+.input input[type="password"],
+.input input[type="text"] {
+  padding-right: 35px;
 }

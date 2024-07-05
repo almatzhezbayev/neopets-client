@@ -9,7 +9,7 @@ import AchievementsPage from './components/achievements-components/AchievementsP
 import SignupSuccessMessage from './components/login-components/SignupSuccessMessage';
 
 const Popup = () => {
-  const [currentPage, setCurrentPage] = useState('Menu');
+  const [currentPage, setCurrentPage] = useState('SignUp');
   const [showSignupSuccess, setShowSignupSuccess] = useState(false);
 
   const handleNavigation = (pageName: string) => {

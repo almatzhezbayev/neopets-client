@@ -3,6 +3,8 @@ import './LoginSignup.css';
 
 import userIcon from './Assets/person.png';
 import passwordIcon from './Assets/password.png';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
 
 interface Props {
@@ -22,6 +24,8 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
   const [repeatPassword, setRepeatPassword] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState<boolean>(false);
 
   const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setUsername(e.target.value);
@@ -109,12 +113,17 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
         <div className="input">
           <img src={passwordIcon} alt="Password Icon" />
           <input
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             placeholder="Password (min. 8 characters)"
             value={password}
             onChange={handlePasswordChange}
             aria-invalid={!!errors.password}
             aria-describedby="password-error"
+          />
+          <FontAwesomeIcon
+            icon={showPassword ? faEyeSlash : faEye}
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
           />
           {errors.password && (
             <div id="password-error" className="error">
@@ -122,15 +131,21 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
             </div>
           )}
         </div>
+
         <div className="input">
           <img src={passwordIcon} alt="Password Icon" />
           <input
-            type="password"
+            type={showRepeatPassword ? 'text' : 'password'}
             placeholder="Confirm Password"
             value={repeatPassword}
             onChange={handleRepeatPasswordChange}
             aria-invalid={!!errors.repeatPassword}
             aria-describedby="repeat-password-error"
+          />
+          <FontAwesomeIcon
+            icon={showRepeatPassword ? faEyeSlash : faEye}
+            className="password-toggle"
+            onClick={() => setShowRepeatPassword(!showRepeatPassword)}
           />
           {errors.repeatPassword && (
             <div id="repeat-password-error" className="error">
