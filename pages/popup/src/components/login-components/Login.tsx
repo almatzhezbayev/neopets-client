@@ -6,7 +6,7 @@ import userIcon from './Assets/person.png';
 import passwordIcon from './Assets/password.png';
 
 interface Props {
-  onSwitch: (action: string) => void;
+  handleNavigation: (pageName: string) => void;
 }
 
 interface Errors {
@@ -14,7 +14,7 @@ interface Errors {
   password?: string;
 }
 
-const Login = ({ onSwitch }: Props) => {
+const Login = ({ handleNavigation }: Props) => {
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
@@ -48,12 +48,13 @@ const Login = ({ onSwitch }: Props) => {
       try {
         const response = await axios.post('http://localhost:3001/api/login', { username, password });
         if (response.status === 200 && response.data.token) {
-          const token = response.data.token;
-          setMessage('Login successful');
-          setUsername('');
-          setPassword('');
+          const { token, hasPet } = response.data;
           localStorage.setItem('token', token);
-          // Handle successful login (e.g., redirect to dashboard)
+          if (hasPet) {
+            handleNavigation('MainPage');
+          } else {
+            handleNavigation('Menu');
+          }
         } else {
           setMessage('Login failed. Please check your credentials and try again.');
         }
@@ -107,7 +108,7 @@ const Login = ({ onSwitch }: Props) => {
         </div>
       </div>
       <div className="submit-container">
-        <button type="button" className="submit" onClick={() => onSwitch('Sign Up')}>
+        <button type="button" className="submit" onClick={() => handleNavigation('SignUp')}>
           Sign Up
         </button>
         <button type="submit" className="submit">

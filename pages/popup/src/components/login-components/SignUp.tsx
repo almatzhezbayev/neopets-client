@@ -6,7 +6,7 @@ import passwordIcon from './Assets/password.png';
 import axios from 'axios';
 
 interface Props {
-  onSwitch: (action: string) => void;
+  handleNavigation: (pageName: string) => void;
   handleSubmitFrontend: () => void;
 }
 
@@ -16,7 +16,7 @@ interface Errors {
   repeatPassword?: string;
 }
 
-const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
+const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
   const [username, setUsername] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
@@ -140,7 +140,7 @@ const SignUp = ({ onSwitch, handleSubmitFrontend }: Props) => {
         </div>
       </div>
       <div className="submit-container">
-        <button type="button" className="submit" onClick={() => onSwitch('Login')}>
+        <button type="button" className="submit" onClick={() => handleNavigation('Login')}>
           Go to Login Page
         </button>
         <button type="submit" className="submit">

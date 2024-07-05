@@ -16,14 +16,6 @@ const Popup = () => {
     setCurrentPage(pageName);
   };
 
-  const handleSwitch = (action: string) => {
-    if (action === 'Sign Up') {
-      setCurrentPage('SignUp');
-    } else {
-      setCurrentPage('Login');
-    }
-  };
-
   const handleSubmitFrontend = () => {
     setCurrentPage('Login');
     // Add a small delay before showing the success message
@@ -42,8 +34,10 @@ const Popup = () => {
       <TabNavigation currentPage={currentPage} handleNavigation={handleNavigation} />
       <div className="page-content">
         {currentPage === 'Menu' && <Menu />}
-        {currentPage === 'SignUp' && <SignUp onSwitch={handleSwitch} handleSubmitFrontend={handleSubmitFrontend} />}
-        {currentPage === 'Login' && <Login onSwitch={handleSwitch} />}
+        {currentPage === 'SignUp' && (
+          <SignUp handleNavigation={handleNavigation} handleSubmitFrontend={handleSubmitFrontend} />
+        )}
+        {currentPage === 'Login' && <Login handleNavigation={handleNavigation} />}
         {currentPage === 'MainPage' && <MainPage />}
         {currentPage === 'Achievements' && <AchievementsPage />}
       </div>
