@@ -47,12 +47,16 @@ const Login = ({ onSwitch }: Props) => {
     if (validateForm()) {
       try {
         const response = await axios.post('http://localhost:3001/api/login', { username, password });
-        const token = response.data.token;
-        setMessage('Login successful');
-        setUsername('');
-        setPassword('');
-        localStorage.setItem('token', token);
-        // Consider using a more React-friendly way to handle navigation/page refresh
+        if (response.status === 200 && response.data.token) {
+          const token = response.data.token;
+          setMessage('Login successful');
+          setUsername('');
+          setPassword('');
+          localStorage.setItem('token', token);
+          // Handle successful login (e.g., redirect to dashboard)
+        } else {
+          setMessage('Login failed. Please check your credentials and try again.');
+        }
       } catch (error) {
         console.log('Login Error', error);
         setMessage('Login failed. Please check your credentials and try again.');
