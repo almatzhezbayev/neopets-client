@@ -46,7 +46,7 @@ const Login = ({ handleNavigation }: Props) => {
     event.preventDefault();
     if (validateForm()) {
       try {
-        const response = await axios.post('http://localhost:3001/api/login', { username, password });
+        const response = await axios.post(import.meta.env.VITE_API_LOCAL_LOGIN_URL, { username, password });
         if (response.status === 200 && response.data.token) {
           const { token, hasPet } = response.data;
           chrome.storage.local.set({ token: token, username: username }, function () {

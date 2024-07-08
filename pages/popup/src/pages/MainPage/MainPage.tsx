@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useUserData } from '../../hooks/useUserData';
 import { useExperienceSystem } from '../../hooks/useExperienceSystem';
 import PetImage from '../../components/main-page/PetImage';
@@ -24,8 +24,8 @@ interface Props {
   handleNavigation: (pageName: string) => void;
 }
 
-const MainPage = ({ handleNavigation }: Props) => {
-  const APIURL = 'http://localhost:3001/api/user-pet-data';
+const MainPage: React.FC<Props> = ({ handleNavigation }) => {
+  const APIURL = import.meta.env.VITE_API_LOCAL_MAINPAGEFETCH_URL as string;
   const { user, isLoading, isError } = useUserData(APIURL);
 
   const { level, experience, experienceNeeded, showLevelUp, addExperienceFeed, addExperiencePlay } =
@@ -38,7 +38,8 @@ const MainPage = ({ handleNavigation }: Props) => {
       experiencePerPlay: 5,
     });
 
-  const [currentAnimation, setCurrentAnimation] = useState('');
+  const [currentAnimation, setCurrentAnimation] = useState<string>('');
+  const [hungerLevel, setHungerLevel] = useState<number>(DEFAULT_HUNGER_LEVEL);
 
   useEffect(() => {
     const animationInterval = setInterval(() => {
@@ -49,8 +50,6 @@ const MainPage = ({ handleNavigation }: Props) => {
 
     return () => clearInterval(animationInterval);
   }, []);
-
-  const [hungerLevel, setHungerLevel] = useState(DEFAULT_HUNGER_LEVEL);
 
   useEffect(() => {
     let intervalId: number | undefined;
@@ -63,43 +62,47 @@ const MainPage = ({ handleNavigation }: Props) => {
     }
 
     return () => {
-      if (intervalId !== undefined) {
+      if (intervalId) {
         clearInterval(intervalId);
       }
     };
   }, [isLoading, isError, user]);
 
-  const handleFeed = () => {
+  const handleFeed = (): void => {
     addExperienceFeed();
     setHungerLevel(prevHunger => Math.min(prevHunger + HUNGER_INCREASE_AMOUNT, 100));
   };
 
-  const handlePlay = () => {
+  const handlePlay = (): void => {
     addExperiencePlay();
   };
 
-  const handleWalkWithPet = () => {
+  const handleWalkWithPet = (): void => {
     chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
-      chrome.tabs.sendMessage(
-        tabs[0].id!,
-        {
-          action: 'startWalking',
-          petImage: getPetImage(user!.user_pet_info.pet_species),
-        },
-        () => {
-          setTimeout(() => {
-            window.close();
-          }, WALK_CLOSE_DELAY);
-        },
-      );
+      if (tabs[0].id && user) {
+        chrome.tabs.sendMessage(
+          tabs[0].id,
+          {
+            action: 'startWalking',
+            petImage: getPetImage(user.user_pet_info.pet_species),
+          },
+          () => {
+            setTimeout(() => {
+              window.close();
+            }, WALK_CLOSE_DELAY);
+          },
+        );
+      }
     });
   };
 
-  const handleLogout = () => {
-    chrome.storage.local.remove(['token', 'username'], () => {
-      console.log('User data removed');
-      handleNavigation('Login');
-    });
+  const handleLogout = (): void => {
+    if (window.confirm('Are you sure you want to log out?')) {
+      chrome.storage.local.remove(['token', 'username'], () => {
+        console.log('User data removed');
+        handleNavigation('Login');
+      });
+    }
   };
 
   if (isLoading) {
@@ -110,19 +113,23 @@ const MainPage = ({ handleNavigation }: Props) => {
     return <h1 className="text-center text-danger">{isError.message}</h1>;
   }
 
+  if (!user) {
+    return <h1 className="text-center text-danger">User data not found</h1>;
+  }
+
   return (
     <div className="container-fluid p-2">
       <div className="card custom-card shadow-sm">
         <div className="card-body p-2">
           <div className="d-flex justify-content-between align-items-center mb-3">
-            <h4 className="custom-heading mb-0">Welcome, {user!.user_info?.username}!</h4>
+            <h4 className="custom-heading mb-0">Welcome, {user.user_info.username}!</h4>
             <button className="btn btn-danger btn-sm logout-button" onClick={handleLogout}>
               Logout
             </button>
           </div>
           <div className="text-center mb-2">
             <PetImage
-              imageURL={getPetImage(user!.user_pet_info.pet_species)}
+              imageURL={getPetImage(user.user_pet_info.pet_species)}
               onPlay={handlePlay}
               currentAnimation={currentAnimation}
             />
@@ -130,7 +137,7 @@ const MainPage = ({ handleNavigation }: Props) => {
           <h5 className="custom-heading text-center mb-2">
             <span className="pet-name-container">
               <FaPaw className="pet-name-icon" />
-              {user!.user_pet_info.pet_name}
+              {user.user_pet_info.pet_name}
             </span>
           </h5>
           <ExperienceBar level={level} currentExperience={experience} experienceNeeded={experienceNeeded} />

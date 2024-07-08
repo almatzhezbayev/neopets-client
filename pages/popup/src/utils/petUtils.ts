@@ -1,4 +1,4 @@
-const speciesImageMap: { [key: string]: string } = {
+export const speciesImageMap: { [key: string]: string } = {
   Aisha: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2cDRryYjBtHucO-krFCCD9aoNo-iyiaPMGw&s',
   Shoyru: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAjO5IyBXIzWO64D2uB7-ojpcdkm5f05qu3w&s',
   Kacheek: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKZNGSnTLmfct91uTtZyEZ0W18pM7XZvaph5OxcEjVoHyo_dx0VmZrK_iesPkUif3KKXM&usqp=CAU',
@@ -8,5 +8,5 @@ const speciesImageMap: { [key: string]: string } = {
 };
 
 export const getPetImage = (species: string): string => {
-  return speciesImageMap[species] || 'default-image-url-here';
+  return speciesImageMap[species];
 };

@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './Menu.css';
 import axios from 'axios';
+import { speciesImageMap } from '@src/utils/petUtils';
 
 interface Props {
   handleNavigation: (pageName: string) => void;
@@ -9,18 +10,8 @@ interface Props {
 const MenuSelection = ({ handleNavigation }: Props) => {
   const [highlightedIndex, setHighlightedIndex] = useState<number>(0);
   const [username, setUsername] = useState<string>('');
-  const circleCount: number = 6;
-
-  const petImages = [
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2cDRryYjBtHucO-krFCCD9aoNo-iyiaPMGw&s',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAjO5IyBXIzWO64D2uB7-ojpcdkm5f05qu3w&s',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKZNGSnTLmfct91uTtZyEZ0W18pM7XZvaph5OxcEjVoHyo_dx0VmZrK_iesPkUif3KKXM& usqp=CAU',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTolnvL21MGRxZNe8x_XX1TR3-5k8kmB3eaHg&s',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjCb-OysbKTHu3Kx3RQoJT94EaYbwO_hHHAQ&s',
-    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyrhzrelHFkIBBwqkWIUeVFnTFvhA8GUNEA&s',
-  ];
-
-  const petNames = ['Aisha', 'Shoyru', 'Kacheek', 'Kougra', 'JubJub', 'Eyrie'];
+  const petSpecies = Object.keys(speciesImageMap);
+  const circleCount = petSpecies.length;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -35,7 +26,7 @@ const MenuSelection = ({ handleNavigation }: Props) => {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [circleCount]);
 
   useEffect(() => {
     chrome.storage.local.get(['username'], function (result) {
@@ -51,10 +42,13 @@ const MenuSelection = ({ handleNavigation }: Props) => {
 
   const choosePet = async (): Promise<void> => {
     try {
-      const response = await axios.put<{ message: string; species: string }>('http://localhost:3001/api/chooseMenu', {
-        username: username,
-        species_index: highlightedIndex,
-      });
+      const response = await axios.put<{ message: string; species: string }>(
+        import.meta.env.VITE_API_LOCAL_CHOOSEMENU_URL,
+        {
+          username: username,
+          species_index: highlightedIndex,
+        },
+      );
 
       alert(`Pet chosen successfully! Your new pet is a ${response.data.species}.`);
       handleNavigation('MainPage');
@@ -68,17 +62,17 @@ const MenuSelection = ({ handleNavigation }: Props) => {
     <div className="App">
       <h1 className="page-title">Choose Your Pet</h1>
       <div className="circle-container">
-        {petImages.map((image, index) => (
-          <div key={index} className="circle-inner-container">
+        {petSpecies.map((species, index) => (
+          <div key={species} className="circle-inner-container">
             <div
               role="button"
               className={`circle ${index === highlightedIndex ? 'highlighted' : ''}`}
               onClick={() => handleCircleClick(index)}
               tabIndex={0}
               onKeyDown={event => event.key === 'Enter' && handleCircleClick(index)}>
-              <img src={image} alt={`${petNames[index]}`} className="pet-image" />
+              <img src={speciesImageMap[species]} alt={species} className="pet-image" />
             </div>
-            <div className="type-name">{petNames[index]}</div>
+            <div className="type-name">{species}</div>
           </div>
         ))}
       </div>

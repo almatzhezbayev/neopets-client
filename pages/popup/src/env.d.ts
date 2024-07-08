@@ -6,6 +6,9 @@ interface ImportMetaEnv {
   readonly VITE_API_LOCAL_SIGNUP_URL: string,
   readonly VITE_API_LOCAL_READ_URL: string,
   readonly VITE_API_LOCAL_MAINMENU_URL: string,
+  readonly VITE_API_LOCAL_MAINPAGEFETCH_URL: string,
+  readonly VITE_API_LOCAL_CHOOSEMENU_URL: string,
+  readonly VITE_API_LOCAL_LOGIN_URL: string,
 }
 
 interface ImportMeta {
