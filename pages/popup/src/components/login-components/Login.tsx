@@ -111,7 +111,7 @@ const Login = ({ handleNavigation }: Props) => {
       </div>
       <div className="submit-container">
         <button type="button" className="submit" onClick={() => handleNavigation('SignUp')}>
-          Sign Up
+          New Here? Sign Up
         </button>
         <button type="submit" className="submit">
           Login

@@ -7,7 +7,8 @@ interface TabNavigationProps {
 }
 
 const TabNavigation: React.FC<TabNavigationProps> = ({ currentPage, handleNavigation }) => {
-  const tabs = ['Menu', 'SignUp', 'Login', 'MainPage', 'Achievements'];
+  const tabs = ['MainPage', 'Achievements'];
+
   return (
     <div className="tab-navigation">
       {tabs.map(tab => (
@@ -15,9 +16,8 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ currentPage, handleNaviga
           key={tab}
           className={`tab ${currentPage === tab ? 'active' : ''}`}
           onClick={() => handleNavigation(tab)}
-          title={tab} // This adds a tooltip with the full name
-        >
-          {tab === 'Achievements' ? 'Achieve...' : tab}
+          title={tab}>
+          {tab === 'MainPage' ? 'Home' : tab}
         </button>
       ))}
     </div>

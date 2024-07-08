@@ -121,7 +121,7 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
             aria-describedby="password-error"
           />
           <FontAwesomeIcon
-            icon={showPassword ? faEyeSlash : faEye}
+            icon={showPassword ? faEye : faEyeSlash}
             className="password-toggle"
             onClick={() => setShowPassword(!showPassword)}
           />
@@ -143,7 +143,7 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
             aria-describedby="repeat-password-error"
           />
           <FontAwesomeIcon
-            icon={showRepeatPassword ? faEyeSlash : faEye}
+            icon={showRepeatPassword ? faEye : faEyeSlash}
             className="password-toggle"
             onClick={() => setShowRepeatPassword(!showRepeatPassword)}
           />
