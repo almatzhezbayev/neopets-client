@@ -1,8 +1,8 @@
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import './LoginSignup.css';
 
-import userIcon from './Assets/person.png';
-import passwordIcon from './Assets/password.png';
+import userIcon from '../../assets/images/person.png';
+import passwordIcon from '../../assets/images/password.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';

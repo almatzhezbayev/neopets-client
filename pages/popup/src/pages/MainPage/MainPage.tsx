@@ -1,13 +1,23 @@
 import { useState, useEffect } from 'react';
 import { useUserData } from '../../hooks/useUserData';
 import { useExperienceSystem } from '../../hooks/useExperienceSystem';
-import PetImage from './PetImage';
-import HungerBar from './HungerBar';
-import ExperienceBar from './ExperienceBar';
-import LevelUpMessage from './LevelUpMessage';
-import FeedButton from './FeedButton';
-import WalkButton from './WalkButton';
+import PetImage from '../../components/main-page/PetImage';
+import HungerBar from '../../components/main-page/HungerBar';
+import ExperienceBar from '../../components/main-page/ExperienceBar';
+import LevelUpMessage from '../../components/main-page/LevelUpMessage';
+import FeedButton from '../../components/main-page/FeedButton';
+import WalkButton from '../../components/main-page/WalkButton';
 import { FaPaw } from 'react-icons/fa';
+import { getPetImage } from '@src/utils/petUtils';
+import {
+  ANIMATIONS,
+  ANIMATION_DURATION,
+  ANIMATION_INTERVAL,
+  DEFAULT_HUNGER_LEVEL,
+  HUNGER_DECREASE_INTERVAL,
+  HUNGER_INCREASE_AMOUNT,
+  WALK_CLOSE_DELAY,
+} from '@src/constants';
 import './MainPage.css';
 
 interface Props {
@@ -15,36 +25,32 @@ interface Props {
 }
 
 const MainPage = ({ handleNavigation }: Props) => {
-  const APIURL = import.meta.env.VITE_API_WORKING_URL;
-  console.log(APIURL);
+  const APIURL = 'http://localhost:3001/api/user-pet-data';
   const { user, isLoading, isError } = useUserData(APIURL);
 
   const { level, experience, experienceNeeded, showLevelUp, addExperienceFeed, addExperiencePlay } =
     useExperienceSystem({
-      // When backend is setup can use the level data
-      // initialLevel: user!.user_pet_info.level,
-      // initialExperience: user!.user_pet_info.experience,
-      // initialExperienceNeeded: user!.user_pet_info.experienceNeeded,
+      initialLevel: user?.user_stats.level || 1,
+      initialExperience: user?.user_stats.experience || 0,
+      initialExperienceNeeded: user?.user_stats.experienceNeeded || 20,
+      totalExp: user?.user_stats.totalExp || 0,
       experiencePerFeed: 10,
       experiencePerPlay: 5,
     });
 
-  // random idle animation every 5 seconds
-  const animations = ['wiggle', 'blink', 'spin', 'color-shift', 'grow'];
   const [currentAnimation, setCurrentAnimation] = useState('');
 
   useEffect(() => {
     const animationInterval = setInterval(() => {
-      const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+      const randomAnimation = ANIMATIONS[Math.floor(Math.random() * ANIMATIONS.length)];
       setCurrentAnimation(randomAnimation);
-      setTimeout(() => setCurrentAnimation(''), 1000); // Animation duration
-    }, 5000); // Trigger every 5 seconds
+      setTimeout(() => setCurrentAnimation(''), ANIMATION_DURATION);
+    }, ANIMATION_INTERVAL);
 
     return () => clearInterval(animationInterval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const [hungerLevel, setHungerLevel] = useState(50); // default value while fetching data
+  const [hungerLevel, setHungerLevel] = useState(DEFAULT_HUNGER_LEVEL);
 
   useEffect(() => {
     let intervalId: number | undefined;
@@ -53,7 +59,7 @@ const MainPage = ({ handleNavigation }: Props) => {
       setHungerLevel(user.user_pet_info.pet_hunger);
       intervalId = setInterval(() => {
         setHungerLevel(prevHunger => Math.max(prevHunger - 1, 0));
-      }, 1000000); // time for a decrease of one hunger
+      }, HUNGER_DECREASE_INTERVAL);
     }
 
     return () => {
@@ -65,7 +71,7 @@ const MainPage = ({ handleNavigation }: Props) => {
 
   const handleFeed = () => {
     addExperienceFeed();
-    setHungerLevel(prevHunger => Math.min(prevHunger + 10, 100));
+    setHungerLevel(prevHunger => Math.min(prevHunger + HUNGER_INCREASE_AMOUNT, 100));
   };
 
   const handlePlay = () => {
@@ -78,12 +84,12 @@ const MainPage = ({ handleNavigation }: Props) => {
         tabs[0].id!,
         {
           action: 'startWalking',
-          petImage: user!.user_pet_info.pet_image,
+          petImage: getPetImage(user!.user_pet_info.pet_species),
         },
         () => {
           setTimeout(() => {
             window.close();
-          }, 100);
+          }, WALK_CLOSE_DELAY);
         },
       );
     });
@@ -116,7 +122,7 @@ const MainPage = ({ handleNavigation }: Props) => {
           </div>
           <div className="text-center mb-2">
             <PetImage
-              imageURL={user!.user_pet_info.pet_image}
+              imageURL={getPetImage(user!.user_pet_info.pet_species)}
               onPlay={handlePlay}
               currentAnimation={currentAnimation}
             />

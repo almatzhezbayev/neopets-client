@@ -2,8 +2,8 @@ import React, { useState, ChangeEvent, FormEvent } from 'react';
 import './LoginSignup.css';
 import axios from 'axios';
 
-import userIcon from './Assets/person.png';
-import passwordIcon from './Assets/password.png';
+import userIcon from '../../assets/images/person.png';
+import passwordIcon from '../../assets/images/password.png';
 
 interface Props {
   handleNavigation: (pageName: string) => void;

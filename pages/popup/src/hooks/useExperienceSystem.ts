@@ -1,26 +1,30 @@
 import { useState, useEffect } from 'react';
 
 interface ExperienceConfig {
-  initialLevel?: number;
-  initialExperience?: number;
-  initialExperienceNeeded?: number;
+  initialLevel: number;
+  initialExperience: number;
+  initialExperienceNeeded: number;
+  totalExp: number;
   experiencePerFeed: number;
   experiencePerPlay: number;
 }
 
 export const useExperienceSystem = ({
-  initialLevel = 1,
-  initialExperience = 0,
-  initialExperienceNeeded = 20,
+  initialLevel,
+  initialExperience,
+  initialExperienceNeeded,
+  totalExp,
   experiencePerFeed,
   experiencePerPlay
 }: ExperienceConfig) => {
   const [level, setLevel] = useState(initialLevel);
   const [experience, setExperience] = useState(initialExperience);
   const [experienceNeeded, setExperienceNeeded] = useState(initialExperienceNeeded);
+  const [totalExperience, setTotalExperience] = useState(totalExp);
   const [showLevelUp, setShowLevelUp] = useState(false);
 
   const addExperience = (amount: number) => {
+    setTotalExperience(prev => prev + amount);
     setExperience(prev => {
       const newExperience = prev + amount;
       if (newExperience >= experienceNeeded) {
@@ -40,16 +44,17 @@ export const useExperienceSystem = ({
     if (showLevelUp) {
       const timer = setTimeout(() => {
         setShowLevelUp(false);
-      }, 1000); // Hide the message after 1 second
+      }, 1000);
       return () => clearTimeout(timer);
     }
-    return undefined; // Add this line
+    return () => {}
   }, [showLevelUp]);
 
   return { 
     level, 
     experience, 
     experienceNeeded, 
+    totalExperience,
     showLevelUp, 
     addExperienceFeed, 
     addExperiencePlay 

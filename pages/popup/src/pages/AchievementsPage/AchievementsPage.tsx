@@ -1,5 +1,5 @@
 import React from 'react';
-import Achievements from './Achievements';
+import Achievements from '@src/components/acheivements/Achievements';
 import './AchievementsPage.css';
 
 const achievementsData = [

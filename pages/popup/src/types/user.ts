@@ -1,11 +1,16 @@
 export interface User {
   user_info: {
     username: string;
-  },
+  };
   user_pet_info: {
-    pet_hunger: number;
     pet_name: string;
-    pet_image: string;
+    pet_species: string;
+    pet_hunger: number;
+  };
+  user_stats: {
+    level: number;
+    experience: number;
+    experienceNeeded: number;
+    totalExp: number;
   };
 }
-

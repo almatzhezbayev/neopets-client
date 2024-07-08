@@ -2,16 +2,33 @@ import axios from "axios";
 import useSWR from "swr";
 import { User } from "../types/user";
 
+const getToken = async () => {
+  return new Promise<string>((resolve) => {
+    chrome.storage.local.get(['token'], (result) => resolve(result.token));
+  });
+};
 
-export function useUserData(url: string): { user: User | undefined, isLoading: boolean, isError: Error | null } {
-  const fetcher = (url: string) => axios.get(url).then((res) => res.data);
+const fetcher = async (url: string) => {
+  const token = await getToken();
+  if (!token) {
+    throw new Error("No token found");
+  }
+  const response = await axios.get(url, {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  return response.data;
+};
 
-  const { data, error, isLoading } = useSWR<User>(url, fetcher);
+export function useUserData(url: string) {
+  const { data, error, isLoading, mutate } = useSWR<User>(url, fetcher, {
+    revalidateOnFocus: false,
+    shouldRetryOnError: false
+  });
 
   return {
     user: data,
     isLoading,
     isError: error,
+    mutate
   };
 }
-

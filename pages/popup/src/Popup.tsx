@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { withErrorBoundary, withSuspense } from '@chrome-extension-boilerplate/shared';
 import axios from 'axios';
-import MainPage from './components/main-page-components/MainPage';
-import Menu from './components/choose-pets-components/Menu';
-import Login from './components/login-components/Login';
-import SignUp from './components/login-components/SignUp';
-import TabNavigation from './components/navigation-components/TabNavigation';
-import AchievementsPage from './components/achievements-components/AchievementsPage';
-import SignupSuccessMessage from './components/login-components/SignupSuccessMessage';
+import MainPage from './pages/MainPage/MainPage';
+import Menu from './pages/ChoosePetsPage/Menu';
+import Login from './pages/LoginAndSignupPage/Login';
+import SignUp from './pages/LoginAndSignupPage/SignUp';
+import TabNavigation from './components/navigation/TabNavigation';
+import AchievementsPage from './pages/AchievementsPage/AchievementsPage';
+import SignupSuccessMessage from './components/LoginAndSignUp/SignupSuccessMessage';
 
 const Popup = () => {
   const [currentPage, setCurrentPage] = useState('Login');
