@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUserData } from '../../hooks/useUserData';
-import { useExperienceSystem } from '../../hooks/useExperienceSystem';
+import { useAnimation } from '@src/hooks/useAnimation';
+import { useOptimisticHunger } from '@src/hooks/useOptimisticHunger';
 import PetImage from '../../components/main-page/PetImage';
 import HungerBar from '../../components/main-page/HungerBar';
 import ExperienceBar from '../../components/main-page/ExperienceBar';
@@ -9,15 +10,8 @@ import FeedButton from '../../components/main-page/FeedButton';
 import WalkButton from '../../components/main-page/WalkButton';
 import { FaPaw } from 'react-icons/fa';
 import { getPetImage } from '@src/utils/petUtils';
-import {
-  ANIMATIONS,
-  ANIMATION_DURATION,
-  ANIMATION_INTERVAL,
-  DEFAULT_HUNGER_LEVEL,
-  HUNGER_DECREASE_INTERVAL,
-  HUNGER_INCREASE_AMOUNT,
-  WALK_CLOSE_DELAY,
-} from '@src/constants';
+import axios from 'axios';
+import { DEFAULT_HUNGER_LEVEL, WALK_CLOSE_DELAY } from '@src/constants';
 import './MainPage.css';
 
 interface Props {
@@ -26,55 +20,80 @@ interface Props {
 
 const MainPage: React.FC<Props> = ({ handleNavigation }) => {
   const APIURL = import.meta.env.VITE_API_LOCAL_MAINPAGEFETCH_URL as string;
-  const { user, isLoading, isError } = useUserData(APIURL);
+  const { user, isLoading, isError, mutate } = useUserData(APIURL);
 
-  const { level, experience, experienceNeeded, showLevelUp, addExperienceFeed, addExperiencePlay } =
-    useExperienceSystem({
-      initialLevel: user?.user_stats.level || 1,
-      initialExperience: user?.user_stats.experience || 0,
-      initialExperienceNeeded: user?.user_stats.experienceNeeded || 20,
-      totalExp: user?.user_stats.totalExp || 0,
-      experiencePerFeed: 10,
-      experiencePerPlay: 5,
-    });
+  const currentAnimation = useAnimation();
 
-  const [currentAnimation, setCurrentAnimation] = useState<string>('');
-  const [hungerLevel, setHungerLevel] = useState<number>(DEFAULT_HUNGER_LEVEL);
+  const { hunger, updateHunger } = useOptimisticHunger(DEFAULT_HUNGER_LEVEL);
+  const [showLevelUp, setShowLevelUp] = useState(false);
 
   useEffect(() => {
-    const animationInterval = setInterval(() => {
-      const randomAnimation = ANIMATIONS[Math.floor(Math.random() * ANIMATIONS.length)];
-      setCurrentAnimation(randomAnimation);
-      setTimeout(() => setCurrentAnimation(''), ANIMATION_DURATION);
-    }, ANIMATION_INTERVAL);
-
-    return () => clearInterval(animationInterval);
-  }, []);
-
-  useEffect(() => {
-    let intervalId: number | undefined;
-
-    if (!isLoading && !isError && user) {
-      setHungerLevel(user.user_pet_info.pet_hunger);
-      intervalId = setInterval(() => {
-        setHungerLevel(prevHunger => Math.max(prevHunger - 1, 0));
-      }, HUNGER_DECREASE_INTERVAL);
+    if (user && user.user_pet_info.pet_hunger !== undefined) {
+      updateHunger(user.user_pet_info.pet_hunger, true);
+      console.log('Updated hunger from backend:', user.user_pet_info.pet_hunger);
     }
+  }, [user, updateHunger]);
 
-    return () => {
-      if (intervalId) {
-        clearInterval(intervalId);
+  useEffect(() => {
+    if (!isLoading && !isError && user) {
+      const intervalId = setInterval(() => {
+        mutate(); // This will trigger a revalidation and fetch fresh data
+      }, 60000); // Sync every minute
+
+      return () => clearInterval(intervalId);
+    }
+    return () => {};
+  }, [isLoading, isError, user, mutate]);
+
+  const FeedUrl = import.meta.env.VITE_API_LOCAL_FEED_URL;
+
+  const handleFeed = async (): Promise<void> => {
+    try {
+      const response = await axios.put(FeedUrl, { username: user!.user_info.username });
+      const {
+        hunger: newHunger,
+        level: newLevel,
+        experience: newExperience,
+        experienceNeeded: newExperienceNeeded,
+        totalExp: newTotalExp,
+      } = response.data;
+      console.log('Backend response:', response.data);
+
+      // Update hunger with the backend's value
+      updateHunger(newHunger, true);
+
+      // Check for level up
+      if (newLevel > user!.user_stats.level) {
+        setShowLevelUp(true);
+        setTimeout(() => setShowLevelUp(false), 1000);
       }
-    };
-  }, [isLoading, isError, user]);
 
-  const handleFeed = (): void => {
-    addExperienceFeed();
-    setHungerLevel(prevHunger => Math.min(prevHunger + HUNGER_INCREASE_AMOUNT, 100));
+      // Update user data
+      mutate(
+        {
+          ...user!,
+          user_pet_info: {
+            ...user!.user_pet_info,
+            pet_hunger: newHunger,
+          },
+          user_stats: {
+            ...user!.user_stats,
+            level: newLevel,
+            experience: newExperience,
+            experienceNeeded: newExperienceNeeded,
+            totalExp: newTotalExp,
+          },
+        },
+        false,
+      );
+    } catch (error) {
+      console.error('Error feeding pet:', error);
+      alert('feeding error');
+    }
   };
 
   const handlePlay = (): void => {
-    addExperiencePlay();
+    // addExperiencePlay();
   };
 
   const handleWalkWithPet = (): void => {
@@ -117,6 +136,7 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
     return <h1 className="text-center text-danger">User data not found</h1>;
   }
 
+  console.log('Rendering with hunger:', hunger);
   return (
     <div className="container-fluid p-2">
       <div className="card custom-card shadow-sm">
@@ -140,8 +160,12 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
               {user.user_pet_info.pet_name}
             </span>
           </h5>
-          <ExperienceBar level={level} currentExperience={experience} experienceNeeded={experienceNeeded} />
-          <HungerBar hungerLevel={hungerLevel} />
+          <ExperienceBar
+            level={user.user_stats.level}
+            currentExperience={user.user_stats.experience}
+            experienceNeeded={user.user_stats.experienceNeeded}
+          />
+          <HungerBar hungerLevel={hunger} />
           <div className="button-container mt-2">
             <div className="row g-2 w-100">
               <div className="col-6">
@@ -154,7 +178,7 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
           </div>
         </div>
       </div>
-      <LevelUpMessage show={showLevelUp} newLevel={level} />
+      <LevelUpMessage show={showLevelUp} newLevel={user.user_stats.level} />
     </div>
   );
 };

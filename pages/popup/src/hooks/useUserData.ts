@@ -22,7 +22,7 @@ const fetcher = async (url: string) => {
 export function useUserData(url: string) {
   const { data, error, isLoading, mutate } = useSWR<User>(url, fetcher, {
     revalidateOnFocus: false,
-    shouldRetryOnError: false
+    shouldRetryOnError: false,
   });
 
   return {
