@@ -18,7 +18,7 @@ export function useOptimisticHunger(initialHunger: number) {
     const intervalId = setInterval(() => {
       setHungerState(prevState => {
         const elapsedTime = (Date.now() - prevState.lastUpdated) / 1000; // in seconds
-        const hungerDecrease = (elapsedTime / 3600) * 4; // 4 hunger per hour
+        const hungerDecrease = (elapsedTime / 3600) * 3600; // 4 hunger per hour
         return {
           value: Math.max(0, prevState.value - hungerDecrease),
           lastUpdated: Date.now(),

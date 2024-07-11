@@ -32,13 +32,13 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
       updateHunger(user.user_pet_info.pet_hunger, true);
       console.log('Updated hunger from backend:', user.user_pet_info.pet_hunger);
     }
-  }, [user, updateHunger]);
+  }, [user]);
 
   useEffect(() => {
     if (!isLoading && !isError && user) {
       const intervalId = setInterval(() => {
         mutate(); // This will trigger a revalidation and fetch fresh data
-      }, 60000); // Sync every minute
+      }, 1000); // Sync every minute
 
       return () => clearInterval(intervalId);
     }
@@ -92,8 +92,41 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
     }
   };
 
-  const handlePlay = (): void => {
-    // addExperiencePlay();
+  const playUrl = import.meta.env.VITE_API_LOCAL_PLAY_URL;
+
+  const handlePlay = async (): Promise<void> => {
+    try {
+      const response = await axios.put(playUrl, { username: user!.user_info.username });
+      const {
+        level: newLevel,
+        experience: newExperience,
+        experienceNeeded: newExperienceNeeded,
+        totalExp: newTotalExp,
+      } = response.data;
+      console.log('Backend response:', response.data);
+      // Check for level up
+      if (newLevel > user!.user_stats.level) {
+        setShowLevelUp(true);
+        setTimeout(() => setShowLevelUp(false), 1000);
+      }
+      // Update user data
+      mutate(
+        {
+          ...user!,
+          user_stats: {
+            ...user!.user_stats,
+            level: newLevel,
+            experience: newExperience,
+            experienceNeeded: newExperienceNeeded,
+            totalExp: newTotalExp,
+          },
+        },
+        false,
+      );
+    } catch (error) {
+      console.error('Error playing with pet:', error);
+      alert('Play error');
+    }
   };
 
   const handleWalkWithPet = (): void => {
