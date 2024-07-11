@@ -1,5 +1,5 @@
-// import React, {useEffect } from 'react';
-// import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import images from './imageImports';
 import './ShopPage.css';
 
@@ -29,37 +29,34 @@ const products: Product[] = [
 ];
 
 const ShopPage: React.FC = () => {
-  // const handleBuy = async (productId: number) => {
-  //   try {
-  //     const response = await axios.post(
-  //       '/api/buy',
-  //       { productId },
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${token}`,
-  //           'Content-Type': 'application/json',
-  //         },
-  //       },
-  //     );
+  const [username, setUsername] = useState<string>('');
 
-  //     if (response.data.success) {
-  //       alert('Purchase successful!');
-  //     } else {
-  //       alert('Not enough balance.');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error purchasing product:', error);
-  //     alert('An error occurred while purchasing the product.');
-  //   }
-  // };
+  useEffect(() => {
+    chrome.storage.local.get(['username'], function (result) {
+      if (result.username) {
+        setUsername(result.username);
+      }
+    });
+  }, []);
 
-  const handleBuy = (productName: string) => {
-    alert(`You bought ${productName}!`);
+  const balance = 100;
+
+  const handleBuy = async () => {
+    try {
+      const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/buy-meat`, {
+        username: username, // Replace 'testuser' with actual username when implemented
+      });
+      alert(response.data.message); // Success message
+    } catch (error) {
+      console.error('Error:', error);
+      alert('An error occurred while processing your request');
+    }
   };
 
   return (
     <div className="shop-container">
       <h1>Shop</h1>
+      <div className="balance-display">Balance: ${balance}</div>
       <div className="products-grid">
         {products.map(product => (
           <div key={product.id} className="product-card">
@@ -67,7 +64,7 @@ const ShopPage: React.FC = () => {
             <div className="product-info">
               <h3>{product.name}</h3>
               <p className="product-price">{product.price}</p>
-              <button onClick={() => handleBuy(product.name)} className="buy-button">
+              <button onClick={() => handleBuy()} className="buy-button">
                 Buy
               </button>
             </div>

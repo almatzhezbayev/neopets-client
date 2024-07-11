@@ -3,7 +3,7 @@ import Achievements from '@src/components/acheivements/Achievements';
 import './AchievementsPage.css';
 
 const achievementsData = [
-  { id: 1, name: 'Growing Up', description: 'Reach level 5 with your pet', unlocked: true },
+  { id: 1, name: 'Growing Up', description: 'Reach level 5 with your pet', unlocked: false },
   { id: 2, name: 'Novice Nourisher', description: 'Feed your pet 10 times', unlocked: false },
   { id: 3, name: 'Novice Playmate', description: 'Play with your pet 10 times', unlocked: false },
   { id: 4, name: 'EXP Explorer', description: 'Reach 100 total exp gained', unlocked: false },
