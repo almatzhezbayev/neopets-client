@@ -53,9 +53,8 @@ const ShopPage: React.FC = () => {
   //   }
   // };
 
-  const handleBuy = (productId: number) => {
-    console.log(`User bought product number ${productId}`);
-    alert(`You bought product ${productId}!`);
+  const handleBuy = (productName: string) => {
+    alert(`You bought ${productName}!`);
   };
 
   return (
@@ -68,7 +67,7 @@ const ShopPage: React.FC = () => {
             <div className="product-info">
               <h3>{product.name}</h3>
               <p className="product-price">{product.price}</p>
-              <button onClick={() => handleBuy(product.id)} className="buy-button">
+              <button onClick={() => handleBuy(product.name)} className="buy-button">
                 Buy
               </button>
             </div>
