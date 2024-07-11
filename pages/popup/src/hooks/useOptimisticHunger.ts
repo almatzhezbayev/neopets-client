@@ -1,5 +1,7 @@
-// useOptimisticHunger.ts
 import { useState, useEffect } from 'react';
+
+const HUNGER_DECREASE_PER_HOUR = 720;
+const UPDATE_INTERVAL = 1000; // Update every minute
 
 export function useOptimisticHunger(initialHunger: number) {
   const [hungerState, setHungerState] = useState({
@@ -8,23 +10,23 @@ export function useOptimisticHunger(initialHunger: number) {
   });
 
   const updateHunger = (newHunger: number, fromBackend = false) => {
-    setHungerState({
+    setHungerState(prevState => ({
       value: newHunger,
-      lastUpdated: fromBackend ? Date.now() : hungerState.lastUpdated,
-    });
+      lastUpdated: fromBackend ? Date.now() : prevState.lastUpdated,
+    }));
   };
 
   useEffect(() => {
     const intervalId = setInterval(() => {
       setHungerState(prevState => {
-        const elapsedTime = (Date.now() - prevState.lastUpdated) / 1000; // in seconds
-        const hungerDecrease = (elapsedTime / 3600) * 3600; // 4 hunger per hour
+        const elapsedHours = (Date.now() - prevState.lastUpdated) / 3600000;
+        const hungerDecrease = elapsedHours * HUNGER_DECREASE_PER_HOUR;
         return {
           value: Math.max(0, prevState.value - hungerDecrease),
           lastUpdated: Date.now(),
         };
       });
-    }, 1000);
+    }, UPDATE_INTERVAL);
 
     return () => clearInterval(intervalId);
   }, []);
