@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const HUNGER_DECREASE_PER_HOUR = 720;
+const HUNGER_DECREASE_PER_HOUR = 4;
 const UPDATE_INTERVAL = 1000; // Update every minute
 
 export function useOptimisticHunger(initialHunger: number) {
@@ -33,3 +33,5 @@ export function useOptimisticHunger(initialHunger: number) {
 
   return { hunger: Math.round(hungerState.value), updateHunger };
 }
+
+// hungerState.value

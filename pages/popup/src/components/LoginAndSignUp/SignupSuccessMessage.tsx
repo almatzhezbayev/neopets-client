@@ -15,7 +15,7 @@ const SignupSuccessMessage: React.FC<SignupSuccessMessageProps> = ({ show, onClo
       const timer = setTimeout(() => {
         setIsVisible(false);
         onClose();
-      }, 2000); // Message will disappear after 2 seconds
+      }, 1000); // Message will disappear after 2 seconds
       return () => clearTimeout(timer);
     }
     return () => {};

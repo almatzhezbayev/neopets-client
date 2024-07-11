@@ -43,7 +43,7 @@ const MenuSelection = ({ handleNavigation }: Props) => {
   const choosePet = async (): Promise<void> => {
     try {
       const response = await axios.put<{ message: string; species: string }>(
-        import.meta.env.VITE_API_LOCAL_CHOOSEMENU_URL,
+        `${import.meta.env.VITE_API_BASE_URL}/api/chooseMenu`,
         {
           username: username,
           species_index: highlightedIndex,

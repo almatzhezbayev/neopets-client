@@ -27,7 +27,7 @@ interface PetActionResponse {
 }
 
 const MainPage: React.FC<Props> = ({ handleNavigation }) => {
-  const APIURL = import.meta.env.VITE_API_LOCAL_MAINPAGEFETCH_URL as string;
+  const APIURL = `${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data` as string;
   const { user, isLoading, isError, mutate } = useUserData(APIURL);
 
   const currentAnimation = useAnimation();
@@ -42,9 +42,11 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
+  const USER_DATA_POLL_INTERVAL = 20000;
+
   useEffect(() => {
     if (!isLoading && !isError && user) {
-      const intervalId = setInterval(mutate, 20000);
+      const intervalId = setInterval(mutate, USER_DATA_POLL_INTERVAL);
       return () => clearInterval(intervalId);
     }
     return () => {};
@@ -90,8 +92,8 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
     }
   };
 
-  const handleFeed = () => handleAction(import.meta.env.VITE_API_LOCAL_FEED_URL, 'feed');
-  const handlePlay = () => handleAction(import.meta.env.VITE_API_LOCAL_PLAY_URL, 'play');
+  const handleFeed = () => handleAction(`${import.meta.env.VITE_API_BASE_URL}/api/feed`, 'feed');
+  const handlePlay = () => handleAction(`${import.meta.env.VITE_API_BASE_URL}/api/play`, 'play');
 
   const handleWalkWithPet = () => {
     chrome.tabs.query({ active: true, currentWindow: true }, tabs => {

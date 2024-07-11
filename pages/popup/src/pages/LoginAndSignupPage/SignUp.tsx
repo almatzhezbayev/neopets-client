@@ -26,10 +26,26 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
   const [repeatPassword, setRepeatPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState<boolean>(false);
+  const [isUsernameAvailable, setIsUsernameAvailable] = useState<boolean | null>(null);
 
-  const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setUsername(e.target.value);
+  const handleUsernameChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const newUsername = e.target.value;
+    setUsername(newUsername);
     setErrors(prev => ({ ...prev, username: undefined }));
+
+    if (newUsername.length > 0) {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/check-username/${newUsername}`);
+        setIsUsernameAvailable(response.data.available);
+        if (!response.data.available) {
+          setErrors(prev => ({ ...prev, username: 'Username is not available' }));
+        }
+      } catch (error) {
+        console.error('Error checking username availability:', error);
+      }
+    } else {
+      setIsUsernameAvailable(null);
+    }
   };
 
   const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -52,6 +68,8 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
     const newErrors: Errors = {};
     if (!username.trim()) {
       newErrors.username = 'Username is required';
+    } else if (isUsernameAvailable === false) {
+      newErrors.username = 'Username is not available';
     }
     if (password.length < 8) {
       newErrors.password = 'Password must be at least 8 characters long';
@@ -65,7 +83,7 @@ const SignUp = ({ handleNavigation, handleSubmitFrontend }: Props) => {
 
   const handleSubmitBackend = async () => {
     try {
-      await axios.post(import.meta.env.VITE_API_LOCAL_SIGNUP_URL, {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/signup`, {
         username: username,
         password: password,
       });
