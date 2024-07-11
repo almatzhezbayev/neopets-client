@@ -1,6 +1,6 @@
-import { useUserData } from '../../hooks/useUserData';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import './StatsPage.css';
 
 interface stats {
   level: number;
@@ -10,40 +10,62 @@ interface stats {
 }
 
 const StatsPage = () => {
-  const APIURL = `${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data` as string;
-  const { user } = useUserData(APIURL);
-
+  const [username, setUsername] = useState('');
   const [level, setLevel] = useState(0);
   const [totalFed, setTotalFed] = useState(0);
   const [totalPlayed, setTotalPlayed] = useState(0);
   const [totalExp, setTotalExp] = useState(0);
 
+  useEffect(() => {
+    chrome.storage.local.get(['username'], function (result) {
+      setUsername(result.username);
+    });
+  }, []);
+
   const handleAction = async () => {
     try {
-      const response = await axios.put<stats>('http://localhost:3001/api/stats', {
-        username: user!.user_info.username,
+      const response = await axios.get('http://localhost:3001/api/stats', {
+        params: {
+          username: username,
+        },
       });
-      const { level: level, totalFed: totalFed, totalPlayed: totalPlayed, totalExp: totalExp } = response.data;
+      const { level: level, totalFed: totalFed, totalPlayed: totalPlayed, totalExp: totalExp } = response.data.stats;
       setLevel(level);
       setTotalFed(totalFed);
       setTotalPlayed(totalPlayed);
       setTotalExp(totalExp);
     } catch (error) {
       alert('error');
+      console.log(error);
     }
   };
 
   useEffect(() => {
-    handleAction();
-  }, [user]);
+    if (username) {
+      handleAction();
+    }
+  }, [username]);
 
   return (
-    <>
-      <div>How many times you fed your pet in total? {totalFed}</div>
-      <div>How many times you played with your pet in total? {totalPlayed}</div>
-      <div>Your current Level is {level}</div>
-      <div>Your current totalExp is {totalExp}</div>
-    </>
+    <div className="stats-container">
+      <div className="header">
+        <h2 className="text">Your Stats</h2>
+        <div className="underline"></div>
+      </div>
+
+      <div className="stat-item">
+        <span className="stat-label">Total Fed:</span> {totalFed}
+      </div>
+      <div className="stat-item">
+        <span className="stat-label">Total Played:</span> {totalPlayed}
+      </div>
+      <div className="stat-item">
+        <span className="stat-label">Current Level:</span> {level}
+      </div>
+      <div className="stat-item">
+        <span className="stat-label">Total Exp:</span> {totalExp}
+      </div>
+    </div>
   );
 };
 
