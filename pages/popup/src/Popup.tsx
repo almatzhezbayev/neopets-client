@@ -7,6 +7,7 @@ import Login from './pages/LoginAndSignupPage/Login';
 import SignUp from './pages/LoginAndSignupPage/SignUp';
 import TabNavigation from './components/navigation/TabNavigation';
 import AchievementsPage from './pages/AchievementsPage/AchievementsPage';
+import ShopPage from './pages/ShopPage/ShopPage';
 import SignupSuccessMessage from './components/LoginAndSignUp/SignupSuccessMessage';
 
 const Popup = () => {
@@ -17,7 +18,7 @@ const Popup = () => {
     chrome.storage.local.get(['token', 'username'], async result => {
       if (result.token) {
         try {
-          const response = await axios.get('http://localhost:3001/api/verify-token', {
+          const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/verify-token`, {
             headers: { Authorization: `Bearer ${result.token}` },
           });
           if (response.data.isValid) {
@@ -55,7 +56,7 @@ const Popup = () => {
   };
 
   // Determine if TabNavigation should be shown
-  const showTabNavigation = ['MainPage', 'Achievements'].includes(currentPage);
+  const showTabNavigation = ['MainPage', 'Achievements', 'Shop'].includes(currentPage);
 
   return (
     <div className="popup-container">
@@ -69,6 +70,7 @@ const Popup = () => {
         {currentPage === 'Login' && <Login handleNavigation={handleNavigation} />}
         {currentPage === 'MainPage' && <MainPage handleNavigation={handleNavigation} />}
         {currentPage === 'Achievements' && <AchievementsPage />}
+        {currentPage === 'Shop' && <ShopPage />}
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ interface TabNavigationProps {
 }
 
 const TabNavigation: React.FC<TabNavigationProps> = ({ currentPage, handleNavigation }) => {
-  const tabs = ['MainPage', 'Achievements'];
+  const tabs = ['MainPage', 'Achievements', 'Shop'];
 
   return (
     <div className="tab-navigation">
