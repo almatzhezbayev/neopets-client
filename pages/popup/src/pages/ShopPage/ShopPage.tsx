@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useUserData } from '@src/hooks/useUserData';
 import axios, { isAxiosError } from 'axios';
 import images from './imageImports';
 import './ShopPage.css';
@@ -32,17 +32,14 @@ const products: Product[] = [
 ];
 
 const ShopPage: React.FC = () => {
-  const [username, setUsername] = useState<string>('');
+  // Fetches cached data from main page
+  const { user, isLoading, isError, mutate } = useUserData(`${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data`);
+  // Handles cases where page is loading or error occurs when fetching data
+  if (isLoading) return <div>Loading...</div>;
+  if (isError) return <div>Error loading user data</div>;
 
-  useEffect(() => {
-    chrome.storage.local.get(['username'], function (result) {
-      if (result.username) {
-        setUsername(result.username);
-      }
-    });
-  }, []);
-
-  const balance = 100;
+  const username = user!.user_info.username;
+  const balance = user!.user_info.balance;
 
   const handleBuy = async (product: Product) => {
     try {
@@ -52,6 +49,19 @@ const ShopPage: React.FC = () => {
         itemType: product.type,
         price: product.price,
       });
+      const newBalance = response.data.balance;
+      // Update the cached user data with the new balance and rerenders page
+      mutate(
+        {
+          ...user!,
+          user_info: {
+            ...user!.user_info,
+            balance: newBalance,
+          },
+        },
+        false,
+      );
+
       toast.success(response.data.message);
     } catch (error) {
       console.error('Error:', error);
