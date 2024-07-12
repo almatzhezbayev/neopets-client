@@ -11,6 +11,7 @@ import WalkButton from '../../components/main-page/WalkButton';
 import { FaPaw } from 'react-icons/fa';
 import { getPetImage } from '@src/utils/petUtils';
 import axios from 'axios';
+import { User } from '@src/types/user';
 import { DEFAULT_HUNGER_LEVEL, WALK_CLOSE_DELAY } from '@src/constants';
 import './MainPage.css';
 
@@ -28,7 +29,7 @@ interface PetActionResponse {
 
 const MainPage: React.FC<Props> = ({ handleNavigation }) => {
   const APIURL = `${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data` as string;
-  const { user, isLoading, isError, mutate } = useUserData(APIURL);
+  const { data: user, isLoading, isError, mutate } = useUserData<User>(APIURL);
 
   const currentAnimation = useAnimation();
 

@@ -10,6 +10,7 @@ import AchievementsPage from './pages/AchievementsPage/AchievementsPage';
 import ShopPage from './pages/ShopPage/ShopPage';
 import SignupSuccessMessage from './components/LoginAndSignUp/SignupSuccessMessage';
 import StatsPage from './pages/StatsPage/StatsPage';
+import InventoryPage from './pages/InventoryPage/InventoryPage';
 
 const Popup = () => {
   const [currentPage, setCurrentPage] = useState('Login');
@@ -57,7 +58,7 @@ const Popup = () => {
   };
 
   // Determine if TabNavigation should be shown
-  const showTabNavigation = ['MainPage', 'Achievements', 'Shop', 'Stats'].includes(currentPage);
+  const showTabNavigation = ['MainPage', 'Achievements', 'Shop', 'Stats', 'Inventory'].includes(currentPage);
 
   return (
     <div className="popup-container">
@@ -73,6 +74,7 @@ const Popup = () => {
         {currentPage === 'Achievements' && <AchievementsPage />}
         {currentPage === 'Shop' && <ShopPage />}
         {currentPage === 'Stats' && <StatsPage />}
+        {currentPage === 'Inventory' && <InventoryPage />}
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import axios from "axios";
 import useSWR from "swr";
-import { User } from "../types/user";
 
 const getToken = async () => {
   return new Promise<string>((resolve) => {
@@ -19,14 +18,14 @@ const fetcher = async (url: string) => {
   return response.data;
 };
 
-export function useUserData(url: string) {
-  const { data, error, isLoading, mutate } = useSWR<User>(url, fetcher, {
+export function useUserData<T>(url: string) {
+  const { data, error, isLoading, mutate } = useSWR<T>(url, fetcher, {
     revalidateOnFocus: false,
     shouldRetryOnError: false,
   });
 
   return {
-    user: data,
+    data,
     isLoading,
     isError: error,
     mutate

@@ -1,39 +1,19 @@
 import { useUserData } from '@src/hooks/useUserData';
 import axios, { isAxiosError } from 'axios';
-import images from './imageImports';
 import './ShopPage.css';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  image: string;
-  type: 'meat' | 'vegetable' | 'toy';
-}
-
-const products: Product[] = [
-  { id: 1, name: 'Beef', price: 5, image: images['a'], type: 'meat' },
-  { id: 2, name: 'Chicken', price: 5, image: images['b'], type: 'meat' },
-  { id: 3, name: 'Meat On Bone', price: 5, image: images['c'], type: 'meat' },
-  { id: 4, name: 'Lamb', price: 5, image: images['d'], type: 'meat' },
-  { id: 5, name: 'Fish', price: 5, image: images['e'], type: 'meat' },
-  { id: 6, name: 'Cabbage', price: 5, image: images['f'], type: 'vegetable' },
-  { id: 7, name: 'Carrot', price: 5, image: images['g'], type: 'vegetable' },
-  { id: 8, name: 'Chinese Cabbage', price: 5, image: images['h'], type: 'vegetable' },
-  { id: 9, name: 'Tomato', price: 5, image: images['i'], type: 'vegetable' },
-  { id: 10, name: 'Eggplant', price: 5, image: images['j'], type: 'vegetable' },
-  { id: 11, name: 'Bear', price: 10, image: images['k'], type: 'toy' },
-  { id: 12, name: 'Truck', price: 15, image: images['l'], type: 'toy' },
-  { id: 13, name: 'Car', price: 20, image: images['m'], type: 'toy' },
-  { id: 14, name: 'Plane', price: 5, image: images['n'], type: 'toy' },
-  { id: 15, name: 'Train', price: 5, image: images['o'], type: 'toy' },
-];
+import { User } from '@src/types/user';
+import { Products, Product } from '../../data/productData';
 
 const ShopPage: React.FC = () => {
   // Fetches cached data from main page
-  const { user, isLoading, isError, mutate } = useUserData(`${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data`);
+  const {
+    data: user,
+    isLoading,
+    isError,
+    mutate,
+  } = useUserData<User>(`${import.meta.env.VITE_API_BASE_URL}/api/user-pet-data`);
   // Handles cases where page is loading or error occurs when fetching data
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error loading user data</div>;
@@ -78,7 +58,7 @@ const ShopPage: React.FC = () => {
       <h1>Shop</h1>
       <div className="balance-display">Balance: ${balance}</div>
       <div className="products-grid">
-        {products.map(product => (
+        {Products.map(product => (
           <div key={product.id} className="product-card">
             <img src={product.image} alt={product.name} className="product-image" />
             <div className="product-info">
