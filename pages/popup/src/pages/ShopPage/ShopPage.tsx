@@ -1,31 +1,34 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios, { isAxiosError } from 'axios';
 import images from './imageImports';
 import './ShopPage.css';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 interface Product {
   id: number;
   name: string;
-  price: string;
+  price: number;
   image: string;
+  type: 'meat' | 'vegetable' | 'toy';
 }
 
 const products: Product[] = [
-  { id: 1, name: 'Beef', price: '$5', image: images['a'] },
-  { id: 2, name: 'Chicken', price: '$5', image: images['b'] },
-  { id: 3, name: 'Meat On Bone', price: '$5', image: images['c'] },
-  { id: 4, name: 'Lamb', price: '$5', image: images['d'] },
-  { id: 5, name: 'Fish', price: '$5', image: images['e'] },
-  { id: 6, name: 'Cabbage', price: '$5', image: images['f'] },
-  { id: 7, name: 'Carrot', price: '$5', image: images['g'] },
-  { id: 8, name: 'Chinese Cabbage', price: '$5', image: images['h'] },
-  { id: 9, name: 'Tomato', price: '$5', image: images['i'] },
-  { id: 10, name: 'Eggplant', price: '$5', image: images['j'] },
-  { id: 11, name: 'Bear', price: '$10', image: images['k'] },
-  { id: 12, name: 'Truck', price: '$15', image: images['l'] },
-  { id: 13, name: 'Car', price: '$20', image: images['m'] },
-  { id: 14, name: 'Plane', price: '$5', image: images['n'] },
-  { id: 15, name: 'Train', price: '$5', image: images['o'] },
+  { id: 1, name: 'Beef', price: 5, image: images['a'], type: 'meat' },
+  { id: 2, name: 'Chicken', price: 5, image: images['b'], type: 'meat' },
+  { id: 3, name: 'Meat On Bone', price: 5, image: images['c'], type: 'meat' },
+  { id: 4, name: 'Lamb', price: 5, image: images['d'], type: 'meat' },
+  { id: 5, name: 'Fish', price: 5, image: images['e'], type: 'meat' },
+  { id: 6, name: 'Cabbage', price: 5, image: images['f'], type: 'vegetable' },
+  { id: 7, name: 'Carrot', price: 5, image: images['g'], type: 'vegetable' },
+  { id: 8, name: 'Chinese Cabbage', price: 5, image: images['h'], type: 'vegetable' },
+  { id: 9, name: 'Tomato', price: 5, image: images['i'], type: 'vegetable' },
+  { id: 10, name: 'Eggplant', price: 5, image: images['j'], type: 'vegetable' },
+  { id: 11, name: 'Bear', price: 10, image: images['k'], type: 'toy' },
+  { id: 12, name: 'Truck', price: 15, image: images['l'], type: 'toy' },
+  { id: 13, name: 'Car', price: 20, image: images['m'], type: 'toy' },
+  { id: 14, name: 'Plane', price: 5, image: images['n'], type: 'toy' },
+  { id: 15, name: 'Train', price: 5, image: images['o'], type: 'toy' },
 ];
 
 const ShopPage: React.FC = () => {
@@ -41,15 +44,22 @@ const ShopPage: React.FC = () => {
 
   const balance = 100;
 
-  const handleBuy = async () => {
+  const handleBuy = async (product: Product) => {
     try {
-      const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/buy-meat`, {
-        username: username, // Replace 'testuser' with actual username when implemented
+      const response = await axios.put(`${import.meta.env.VITE_API_BASE_URL}/api/buy`, {
+        username: username,
+        itemName: product.name,
+        itemType: product.type,
+        price: product.price,
       });
-      alert(response.data.message); // Success message
+      toast.success(response.data.message);
     } catch (error) {
       console.error('Error:', error);
-      alert('An error occurred while processing your request');
+      if (isAxiosError(error) && error.response) {
+        toast.error(error.response.data.error || error.response.data.message);
+      } else {
+        toast.error('An unexpected error occurred');
+      }
     }
   };
 
@@ -63,14 +73,15 @@ const ShopPage: React.FC = () => {
             <img src={product.image} alt={product.name} className="product-image" />
             <div className="product-info">
               <h3>{product.name}</h3>
-              <p className="product-price">{product.price}</p>
-              <button onClick={() => handleBuy()} className="buy-button">
+              <p className="product-price">${product.price}</p>
+              <button onClick={() => handleBuy(product)} className="buy-button">
                 Buy
               </button>
             </div>
           </div>
         ))}
       </div>
+      <ToastContainer position="bottom-right" autoClose={2000} />
     </div>
   );
 };

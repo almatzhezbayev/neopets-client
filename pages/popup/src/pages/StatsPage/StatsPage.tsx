@@ -2,13 +2,6 @@ import axios from 'axios';
 import { useState, useEffect } from 'react';
 import './StatsPage.css';
 
-interface stats {
-  level: number;
-  totalFed: number;
-  totalPlayed: number;
-  totalExp: number;
-}
-
 const StatsPage = () => {
   const [username, setUsername] = useState('');
   const [level, setLevel] = useState(0);
@@ -24,7 +17,7 @@ const StatsPage = () => {
 
   const handleAction = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/api/stats', {
+      const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/stats`, {
         params: {
           username: username,
         },
@@ -44,6 +37,7 @@ const StatsPage = () => {
     if (username) {
       handleAction();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [username]);
 
   return (
