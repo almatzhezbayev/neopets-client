@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 .inv-container {
   width: 100%;
@@ -8,22 +8,22 @@
   overflow-y: auto;
   padding: 10px;
   box-sizing: border-box;
-  background-color: #FFF0F5;
+  background-color: #E6F3FF;
 }
 
 .inv-title {
-  font-family: 'Fredoka One', cursive;
-  color: #FF69B4;
+  font-family: 'Comic Sans MS', cursive;
+  color: #000000;
   font-size: 28px;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
   margin-bottom: 20px;
 }
 
 .inv-section-title {
-  font-family: 'Fredoka One', cursive;
-  color: #4169E1;
+  font-family: 'Comic Sans MS', cursive;
+  color: #000000;
   font-size: 22px;
-  border-bottom: 2px solid #4169E1;
+  border-bottom: 2px solid #000000;
   padding-bottom: 5px;
   margin-top: 20px;
 }

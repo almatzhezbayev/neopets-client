@@ -4,6 +4,8 @@ import axios from 'axios';
 
 import userIcon from '../../assets/images/person.png';
 import passwordIcon from '../../assets/images/password.png';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 interface Props {
   handleNavigation: (pageName: string) => void;
@@ -19,6 +21,7 @@ const Login = ({ handleNavigation }: Props) => {
   const [password, setPassword] = useState<string>('');
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
 
   const handleUsernameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setUsername(e.target.value);
@@ -95,12 +98,17 @@ const Login = ({ handleNavigation }: Props) => {
           <img src={passwordIcon} alt="Password Icon" />
           <input
             id="password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             placeholder="Password"
             value={password}
             onChange={handlePasswordChange}
             aria-invalid={!!errors.password}
             aria-describedby="password-error"
+          />
+          <FontAwesomeIcon
+            icon={showPassword ? faEye : faEyeSlash}
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
           />
           {errors.password && (
             <div id="password-error" className="error">
