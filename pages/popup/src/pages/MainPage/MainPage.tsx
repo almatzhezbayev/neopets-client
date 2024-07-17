@@ -13,6 +13,7 @@ import { getPetImage } from '@src/utils/petUtils';
 import axios from 'axios';
 import { User } from '@src/types/user';
 import { DEFAULT_HUNGER_LEVEL, WALK_CLOSE_DELAY } from '@src/constants';
+import { getToken } from '@src/utils/authUtils';
 import './MainPage.css';
 
 interface Props {
@@ -50,12 +51,17 @@ const MainPage: React.FC<Props> = ({ handleNavigation }) => {
       const intervalId = setInterval(mutate, USER_DATA_POLL_INTERVAL);
       return () => clearInterval(intervalId);
     }
-    return () => {};
+    return () => { };
   }, [isLoading, isError, user, mutate]);
 
   const handleAction = async (url: string, actionType: string) => {
     try {
-      const response = await axios.put<PetActionResponse>(url, { username: user!.user_info.username });
+      const token = await getToken();
+      const response = await axios.put<PetActionResponse>(url, {}, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       const {
         hunger: newHunger,
         level: newLevel,

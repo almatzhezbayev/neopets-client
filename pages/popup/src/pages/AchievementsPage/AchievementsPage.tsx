@@ -2,46 +2,133 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Achievements from '@src/components/acheivements/Achievements';
 import './AchievementsPage.css';
+import { getUserId, getToken } from '@src/utils/authUtils'; // Adjust the path if your authUtils.ts file is in a different location
 
 
-const achievementIds = {
-  'Growing Up': 1,
-  'Novice Nourisher': 2,
-  'Novice Playmate': 3,
-  'VIP User': 4,
-  'Early Bird': 5,
-  // Add more achievement IDs here
-};
-
+enum ACHIEVEMENT_TYPES {
+  GROWING_UP,
+  NOVICE_NOURISHER,
+  NOVICE_PLAYMATE,
+  VIP_USER,
+  EARLY_BIRD,
+}
 
 const AchievementsPage: React.FC = () => {
   const [achievementsData, setAchievementsData] = useState([
-    { id: 1, name: 'Growing Up', description: 'Reach level 5 with your pet', unlocked: false },
-    { id: 2, name: 'Novice Nourisher', description: 'Feed your pet 10 times', unlocked: false },
-    { id: 3, name: 'Novice Playmate', description: 'Play with your pet 10 times', unlocked: false },
-    { id: 4, name: 'VIP User', description: 'Log in for 7 days in a row', unlocked: false },
-    { id: 5, name: 'Early Bird', description: 'Feed your pet before 7 AM', unlocked: false },
+    { id: ACHIEVEMENT_TYPES.GROWING_UP, name: 'Growing Up', description: 'Reach level 5 with your pet', unlocked: false },
+    { id: ACHIEVEMENT_TYPES.NOVICE_NOURISHER, name: 'Novice Nourisher', description: 'Feed your pet 10 times', unlocked: false },
+    { id: ACHIEVEMENT_TYPES.NOVICE_PLAYMATE, name: 'Novice Playmate', description: 'Play with your pet 10 times', unlocked: false },
+    { id: ACHIEVEMENT_TYPES.VIP_USER, name: 'VIP User', description: 'Log in for 7 days in a row', unlocked: false },
+    { id: ACHIEVEMENT_TYPES.EARLY_BIRD, name: 'Early Bird', description: 'Feed your pet before 7 AM', unlocked: false },
     // Add more achievements here
   ]);
 
+  // const AchievementsPage: React.FC = () => {
+  //   const [achievementsData, setAchievementsData] = useState([]);
 
   useEffect(() => {
+
     const fetchAchievements = async () => {
       try {
-        const response = await axios.get('/api/user-pet-data');
-        const updatedAchievements = achievementsData.map((achievement) => ({
-          ...achievement,
-          unlocked: response.data.achievements[achievement.name] || false
-        }));
-        setAchievementsData(updatedAchievements);
+        const token = await getToken();
+        const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/achievements`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const rawAchievements = response.data.achievements;
+        const remoteAchievementsData = achievementsData.map((item) => {
+          const id = item.id;
+          switch (id) {
+            case ACHIEVEMENT_TYPES.GROWING_UP:
+              item.unlocked = rawAchievements.growingUp
+              break;
+
+            case ACHIEVEMENT_TYPES.NOVICE_NOURISHER:
+              item.unlocked = rawAchievements.noviceNourisher
+              break;
+
+            case ACHIEVEMENT_TYPES.NOVICE_PLAYMATE:
+              item.unlocked = rawAchievements.novicePlaymate
+              break;
+
+            case ACHIEVEMENT_TYPES.VIP_USER:
+              item.unlocked = rawAchievements.vipUser
+              break;
+
+            case ACHIEVEMENT_TYPES.EARLY_BIRD:
+              item.unlocked = rawAchievements.earlyBird
+              break;
+          }
+          return item;
+        })
+
+        console.log(remoteAchievementsData)
+
+        setAchievementsData(remoteAchievementsData);
+
       } catch (error) {
         console.error("Error fetching achievements:", error);
       }
     };
 
+    const handleFeed = async () => {
+      try {
+        // 1. Get the User ID (Choose ONE of the methods below)
+        const userId = getUserId(); // Replace with your actual function call
+
+        // 2. Send the Feed Request
+        const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/feed`, {
+          userId: userId,
+        });
+
+        // 3. Handle the Response (same as before)
+        if (response.status >= 200 && response.status < 300) {
+          console.log('Pet fed successfully!');
+          fetchAchievements();
+        } else {
+          console.error('Feeding request failed:', response.status, response.data);
+        }
+      } catch (error) {
+        console.error('Error during feeding:', error);
+      }
+    };
+
+    // useEffect(() => {
+    //   fetchAchievements();
+    // }, []);
+
+
+
+
+    // useEffect(() => {
+    //   const noviceNourisherIndex = achievementsData.findIndex(
+    //     (achievement) => achievement.name === 'Novice Nourisher'
+    //   );
+
+    //   if (
+    //     noviceNourisherIndex !== -1 &&
+    //     achievementsData[noviceNourisherIndex].unlocked === false
+    //   ) {
+    //     const updatedAchievements = [...achievementsData];
+    //     updatedAchievements[noviceNourisherIndex].unlocked = true;
+    //     setAchievementsData(updatedAchievements);
+    //   }
+    //   fetchAchievements();
+
+    // }, [achievementsData]);
+
+
+
+
+
 
     fetchAchievements();
+
   }, []);
+
+
 
 
   return (
@@ -57,4 +144,9 @@ const AchievementsPage: React.FC = () => {
 };
 
 
+
+
 export default AchievementsPage;
+
+
+
